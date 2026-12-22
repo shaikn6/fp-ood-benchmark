@@ -1,0 +1,13 @@
+{
+  "split": "identity_lt30",
+  "n_test": 56,
+  "n_train": 537,
+  "raw_features": {
+    "spearman_rho": -0.4620642515379358,
+    "p_value": 0.00033713884378944496
+  },
+  "standardized_features": {
+    "spearman_rho": 0.4572112098427888,
+    "p_value": 0.00039638649247588856
+  }
+}

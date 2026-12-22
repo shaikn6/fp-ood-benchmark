@@ -1,0 +1,270 @@
+{
+  "baselines": [
+    {
+      "target": "brightness",
+      "split": "random",
+      "model": "Ridge",
+      "r2": 0.0975313671211957,
+      "mae": 18.81834012521804,
+      "n_train": 477,
+      "n_test": 116
+    },
+    {
+      "target": "brightness",
+      "split": "random",
+      "model": "RandomForest",
+      "r2": 0.3876317694630379,
+      "mae": 15.269612643678155,
+      "n_train": 477,
+      "n_test": 116
+    },
+    {
+      "target": "brightness",
+      "split": "random",
+      "model": "Naive(mean)",
+      "r2": -0.0010920674356571514,
+      "mae": 21.195283561049663,
+      "n_train": 477,
+      "n_test": 116
+    },
+    {
+      "target": "brightness",
+      "split": "color_ood",
+      "model": "Ridge",
+      "r2": -1.5973446847392347,
+      "mae": 28.23785340597695,
+      "n_train": 375,
+      "n_test": 218
+    },
+    {
+      "target": "brightness",
+      "split": "color_ood",
+      "model": "RandomForest",
+      "r2": -1.235329029074645,
+      "mae": 25.968720795107036,
+      "n_train": 375,
+      "n_test": 218
+    },
+    {
+      "target": "brightness",
+      "split": "color_ood",
+      "model": "Naive(mean)",
+      "r2": -0.870666335376872,
+      "mae": 26.14723853211009,
+      "n_train": 375,
+      "n_test": 218
+    },
+    {
+      "target": "brightness",
+      "split": "identity_lt50",
+      "model": "Ridge",
+      "r2": -0.26374269687645135,
+      "mae": 40.79794030092478,
+      "n_train": 486,
+      "n_test": 107
+    },
+    {
+      "target": "brightness",
+      "split": "identity_lt50",
+      "model": "RandomForest",
+      "r2": -0.530126497843797,
+      "mae": 48.530055763239915,
+      "n_train": 486,
+      "n_test": 107
+    },
+    {
+      "target": "brightness",
+      "split": "identity_lt50",
+      "model": "Naive(mean)",
+      "r2": -0.00800305645141064,
+      "mae": 34.780158070843434,
+      "n_train": 486,
+      "n_test": 107
+    },
+    {
+      "target": "brightness",
+      "split": "identity_lt30",
+      "model": "Ridge",
+      "r2": -17.282342971100686,
+      "mae": 30.087079160935186,
+      "n_train": 537,
+      "n_test": 56
+    },
+    {
+      "target": "brightness",
+      "split": "identity_lt30",
+      "model": "RandomForest",
+      "r2": -28.394730478083954,
+      "mae": 48.60065535714288,
+      "n_train": 537,
+      "n_test": 56
+    },
+    {
+      "target": "brightness",
+      "split": "identity_lt30",
+      "model": "Naive(mean)",
+      "r2": -7.814485231646557,
+      "mae": 26.566865190210162,
+      "n_train": 537,
+      "n_test": 56
+    },
+    {
+      "target": "em_max",
+      "split": "random",
+      "model": "Ridge",
+      "r2": 0.6026995828799109,
+      "mae": 30.873735050706664,
+      "n_train": 666,
+      "n_test": 167
+    },
+    {
+      "target": "em_max",
+      "split": "random",
+      "model": "RandomForest",
+      "r2": 0.6381470205706297,
+      "mae": 18.97280614960555,
+      "n_train": 666,
+      "n_test": 167
+    },
+    {
+      "target": "em_max",
+      "split": "random",
+      "model": "Naive(mean)",
+      "r2": -0.010573991654358128,
+      "mae": 52.79865494236753,
+      "n_train": 666,
+      "n_test": 167
+    },
+    {
+      "target": "em_max",
+      "split": "color_ood",
+      "model": "Ridge",
+      "r2": -7.788881790640833,
+      "mae": 123.48565141862763,
+      "n_train": 576,
+      "n_test": 257
+    },
+    {
+      "target": "em_max",
+      "split": "color_ood",
+      "model": "RandomForest",
+      "r2": -7.2107992780635115,
+      "mae": 119.86888186338088,
+      "n_train": 576,
+      "n_test": 257
+    },
+    {
+      "target": "em_max",
+      "split": "color_ood",
+      "model": "Naive(mean)",
+      "r2": -6.801151909161179,
+      "mae": 119.61704226113271,
+      "n_train": 576,
+      "n_test": 257
+    },
+    {
+      "target": "em_max",
+      "split": "identity_lt50",
+      "model": "Ridge",
+      "r2": -1.635260449668971,
+      "mae": 115.09434640080335,
+      "n_train": 486,
+      "n_test": 107
+    },
+    {
+      "target": "em_max",
+      "split": "identity_lt50",
+      "model": "RandomForest",
+      "r2": -0.2463594744524833,
+      "mae": 83.02423676012462,
+      "n_train": 486,
+      "n_test": 107
+    },
+    {
+      "target": "em_max",
+      "split": "identity_lt50",
+      "model": "Naive(mean)",
+      "r2": -0.2081687724685748,
+      "mae": 79.8755624783662,
+      "n_train": 486,
+      "n_test": 107
+    },
+    {
+      "target": "em_max",
+      "split": "identity_lt30",
+      "model": "Ridge",
+      "r2": -0.8446473091587872,
+      "mae": 117.08838751203182,
+      "n_train": 537,
+      "n_test": 56
+    },
+    {
+      "target": "em_max",
+      "split": "identity_lt30",
+      "model": "RandomForest",
+      "r2": -0.8292317491061156,
+      "mae": 114.68767857142858,
+      "n_train": 537,
+      "n_test": 56
+    },
+    {
+      "target": "em_max",
+      "split": "identity_lt30",
+      "model": "Naive(mean)",
+      "r2": -1.0422515449410228,
+      "mae": 122.82242617717475,
+      "n_train": 537,
+      "n_test": 56
+    }
+  ],
+  "splits": {
+    "identity_lt50": {
+      "n_clusters": 25,
+      "largest_cluster": 321,
+      "test_clusters": 23,
+      "max_test_train_identity": 0.4698275862068966,
+      "n_train": 486,
+      "n_test": 107
+    },
+    "identity_lt30": {
+      "n_clusters": 11,
+      "largest_cluster": 537,
+      "test_clusters": 10,
+      "max_test_train_identity": 0.23333333333333334,
+      "n_train": 537,
+      "n_test": 56
+    },
+    "family_lineage": {
+      "skipped": true,
+      "reason": "no parent/lineage/ancestor field in fpbase_raw.json",
+      "raw_keys": [
+        "agg",
+        "doi",
+        "genbank",
+        "ipg_id",
+        "name",
+        "pdb",
+        "seq",
+        "slug",
+        "states",
+        "switch_type",
+        "transitions",
+        "uniprot",
+        "uuid"
+      ]
+    }
+  },
+  "ood_detect": {
+    "split": "identity_lt30",
+    "n_test": 56,
+    "n_train": 537,
+    "raw_features": {
+      "spearman_rho": -0.4620642515379358,
+      "p_value": 0.00033713884378944496
+    },
+    "standardized_features": {
+      "spearman_rho": 0.4572112098427888,
+      "p_value": 0.00039638649247588856
+    }
+  }
+}

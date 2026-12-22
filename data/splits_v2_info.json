@@ -1,0 +1,37 @@
+{
+  "identity_lt50": {
+    "n_clusters": 25,
+    "largest_cluster": 321,
+    "test_clusters": 23,
+    "max_test_train_identity": 0.4698275862068966,
+    "n_train": 486,
+    "n_test": 107
+  },
+  "identity_lt30": {
+    "n_clusters": 11,
+    "largest_cluster": 537,
+    "test_clusters": 10,
+    "max_test_train_identity": 0.23333333333333334,
+    "n_train": 537,
+    "n_test": 56
+  },
+  "family_lineage": {
+    "skipped": true,
+    "reason": "no parent/lineage/ancestor field in fpbase_raw.json",
+    "raw_keys": [
+      "agg",
+      "doi",
+      "genbank",
+      "ipg_id",
+      "name",
+      "pdb",
+      "seq",
+      "slug",
+      "states",
+      "switch_type",
+      "transitions",
+      "uniprot",
+      "uuid"
+    ]
+  }
+}

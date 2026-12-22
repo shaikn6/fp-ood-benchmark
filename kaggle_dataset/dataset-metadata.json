@@ -1,0 +1,17 @@
+{
+  "title": "FPbase Fluorescent Protein Properties (833)",
+  "id": "shaikizaaz/fpbase-fluorescent-protein-properties",
+  "licenses": [
+    {
+      "name": "CC-BY-SA-4.0"
+    }
+  ],
+  "subtitle": "Sequence, spectral and brightness properties for 833 fluorescent proteins",
+  "description": "# FPbase Fluorescent Protein Properties (833 proteins)\n\nA cleaned table of fluorescent-protein properties derived from the public **FPbase** database (fpbase.org). Each row is one fluorescent protein with its amino-acid sequence and key spectral and brightness properties, suitable for sequence-to-property modeling, spectral analysis, and out-of-distribution benchmarking.\n\n## Source and API\n\nDerived from **FPbase** via its public REST API endpoint `https://www.fpbase.org/api/proteins/`. FPbase is a community-editable fluorescent-protein database maintained by Talley Lambert.\n\n## How it was built (exact transformations)\n\n1. Fetched all proteins from the FPbase `/api/proteins/` endpoint.\n2. For each protein, took the **first spectral state** (proteins can have multiple states; only the first is kept).\n3. Dropped rows with **duplicate amino-acid sequences**.\n4. Kept only rows that have a **valid amino-acid sequence** and a **numeric `em_max`** (emission maximum).\n5. Where `brightness` was missing but `qy` and `ext_coeff` were present, computed `brightness = qy * ext_coeff / 1000`.\n\nNo values were invented; every value comes directly from FPbase.\n\n## Columns and units\n\n| column | description | units |\n|---|---|---|\n| `name` | protein name | — |\n| `seq` | amino-acid sequence (single-letter) | length 30–737, median 236 |\n| `ex_max` | excitation maximum wavelength | nm |\n| `em_max` | emission maximum wavelength | nm |\n| `qy` | fluorescence quantum yield | dimensionless (0–1) |\n| `ext_coeff` | molar extinction coefficient | M⁻¹ cm⁻¹ |\n| `brightness` | relative brightness = `qy * ext_coeff / 1000` | relative |\n\n## Quality control\n\n- **833 rows**, all with a unique `name` and a unique `seq`.\n- Zero missing `seq`, `ex_max`, or `em_max`.\n- All sequences contain only valid amino-acid letters.\n- Emission ≥ excitation (positive Stokes shift) for 100% of rows.\n\n## Missing values (expected, not errors)\n\n| column | missing rows |\n|---|---|\n| `qy` | 147 |\n| `ext_coeff` | 231 |\n| `brightness` | 240 |\n\n## Real-but-extreme values (note, not errors)\n\n- One protein with `em_max = 1000` nm (a genuine far-red/infrared entry).\n- One protein with `ext_coeff = 45` (very low, genuine).\n- Sequence length ranges 30 to 737 residues (median 236).\n\n## License and attribution\n\nDerived from **FPbase** (Lambert TJ, *Nature Methods* 2019), fpbase.org. FPbase is licensed under **Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)**; this derived dataset is released under the same license.\n\nPlease cite:\n\n> Lambert, TJ (2019) FPbase: a community-editable fluorescent protein database. *Nature Methods* **16**, 277–278. doi:10.1038/s41592-019-0352-8\n\nSource code: https://github.com/tlambert03/FPbase\n\nNote: individual fluorescent proteins have their own original publications (listed in each protein's reference section on FPbase). Per the FPbase disclaimer, some entries may be covered by patents or other rights; this dataset makes no claim about such rights.",
+  "keywords": [
+    "biology",
+    "chemistry",
+    "proteins",
+    "fluorescence"
+  ]
+}

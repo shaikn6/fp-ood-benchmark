@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, please cite it as below."
+title: "Out of Color: A Cross-Family Generalization Benchmark for Machine-Learning Prediction of Fluorescent-Protein Properties"
+type: software
+authors:
+  - family-names: Shaik
+    given-names: Nagizaaz
+date-released: 2026-12-22
+year: 2026
+license: MIT
+repository-code: "https://github.com/shaikn6/fp-ood-benchmark"

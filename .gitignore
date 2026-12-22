@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+*.dylib
+*.o
+colab_upload/
+PAPER_pdf.md
+PAPER_pdf_ascii.md
+.DS_Store
+HANDOFF.md
+PLAN.md
+embed.log

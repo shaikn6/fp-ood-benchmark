@@ -1,0 +1,74 @@
+[
+  {
+    "target": "em_max",
+    "model": "Ridge",
+    "split": "random",
+    "r2": 0.6026995828799109,
+    "mae": 30.873735050706664,
+    "n_train": 666,
+    "n_test": 167
+  },
+  {
+    "target": "em_max",
+    "model": "RandomForest",
+    "split": "random",
+    "r2": 0.6381470205706297,
+    "mae": 18.97280614960555,
+    "n_train": 666,
+    "n_test": 167
+  },
+  {
+    "target": "em_max",
+    "model": "Ridge",
+    "split": "color_ood",
+    "r2": -7.788881790640833,
+    "mae": 123.48565141862763,
+    "n_train": 576,
+    "n_test": 257
+  },
+  {
+    "target": "em_max",
+    "model": "RandomForest",
+    "split": "color_ood",
+    "r2": -7.2107992780635115,
+    "mae": 119.86888186338088,
+    "n_train": 576,
+    "n_test": 257
+  },
+  {
+    "target": "brightness",
+    "model": "Ridge",
+    "split": "random",
+    "r2": 0.0975313671211957,
+    "mae": 18.81834012521804,
+    "n_train": 477,
+    "n_test": 116
+  },
+  {
+    "target": "brightness",
+    "model": "RandomForest",
+    "split": "random",
+    "r2": 0.3876317694630379,
+    "mae": 15.269612643678155,
+    "n_train": 477,
+    "n_test": 116
+  },
+  {
+    "target": "brightness",
+    "model": "Ridge",
+    "split": "color_ood",
+    "r2": -1.5973446847392347,
+    "mae": 28.23785340597695,
+    "n_train": 375,
+    "n_test": 218
+  },
+  {
+    "target": "brightness",
+    "model": "RandomForest",
+    "split": "color_ood",
+    "r2": -1.2353290290746446,
+    "mae": 25.96872079510703,
+    "n_train": 375,
+    "n_test": 218
+  }
+]
