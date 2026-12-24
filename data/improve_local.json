@@ -1,0 +1,66 @@
+{
+  "family_sensitivity": {
+    "id30": {
+      "n_clusters": 11,
+      "n_test": 539,
+      "r2": -0.398,
+      "floor_r2": -0.668,
+      "mae": 25.23,
+      "naive_mae": 27.99
+    },
+    "id40": {
+      "n_clusters": 14,
+      "n_test": 328,
+      "r2": -0.799,
+      "floor_r2": -0.006,
+      "mae": 29.92,
+      "naive_mae": 21.73
+    },
+    "id50": {
+      "n_clusters": 25,
+      "n_test": 326,
+      "r2": -0.8,
+      "floor_r2": -0.009,
+      "mae": 29.77,
+      "naive_mae": 22.05
+    },
+    "id60": {
+      "n_clusters": 33,
+      "n_test": 271,
+      "r2": 0.029,
+      "floor_r2": -0.015,
+      "mae": 24.87,
+      "naive_mae": 25.58
+    }
+  },
+  "learning_curve": {
+    "0.25": {
+      "n_train": 66,
+      "r2": -0.577,
+      "floor_r2": -0.014,
+      "mae": 28.4,
+      "naive_mae": 22.0
+    },
+    "0.50": {
+      "n_train": 132,
+      "r2": -0.941,
+      "floor_r2": -0.0,
+      "mae": 30.98,
+      "naive_mae": 21.29
+    },
+    "0.75": {
+      "n_train": 198,
+      "r2": -0.632,
+      "floor_r2": -0.0,
+      "mae": 28.46,
+      "naive_mae": 21.35
+    },
+    "1.00": {
+      "n_train": 265,
+      "r2": -0.799,
+      "floor_r2": -0.006,
+      "mae": 29.92,
+      "naive_mae": 21.73
+    }
+  }
+}
