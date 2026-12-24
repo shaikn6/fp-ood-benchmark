@@ -1,0 +1,20 @@
+{
+  "representative_50pct_groupkfold20": {
+    "n_clusters": 29,
+    "n_folds": 20,
+    "pooled_pearson_r": 0.265,
+    "pooled_r2_vs_naive": 0.005,
+    "pooled_mae": 24.46,
+    "naive_mae": 24.08,
+    "within_fold_r_mean": 0.083,
+    "within_fold_r_sd": 0.503
+  },
+  "random_kfold20": {
+    "pooled_pearson_r": 0.687,
+    "pooled_r2_vs_naive": 0.466,
+    "pooled_mae": 16.48,
+    "naive_mae": 23.91,
+    "within_fold_r_mean": 0.68,
+    "within_fold_r_sd": 0.11
+  }
+}

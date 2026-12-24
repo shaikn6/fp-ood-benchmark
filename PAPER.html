@@ -1,499 +1,2306 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>paper_html_src</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a
+href="#out-of-color-a-cross-family-generalization-benchmark-for-machine-learning-prediction-of-fluorescent-protein-properties"
+id="toc-out-of-color-a-cross-family-generalization-benchmark-for-machine-learning-prediction-of-fluorescent-protein-properties">Out
+of Color: A Cross-Family Generalization Benchmark for Machine-Learning
+Prediction of Fluorescent-Protein Properties</a>
+<ul>
+<li><a href="#abstract" id="toc-abstract">Abstract</a></li>
+<li><a href="#introduction" id="toc-introduction">1. Introduction</a>
+<ul>
+<li><a href="#contributions" id="toc-contributions">1.1
+Contributions</a></li>
+<li><a href="#relationship-to-concurrent-work-fluorcode"
+id="toc-relationship-to-concurrent-work-fluorcode">1.2 Relationship to
+concurrent work (FluorCode)</a></li>
+</ul></li>
+<li><a href="#background" id="toc-background">2. Background</a>
+<ul>
+<li><a href="#fluorescent-proteins-and-their-properties"
+id="toc-fluorescent-proteins-and-their-properties">2.1 Fluorescent
+proteins and their properties</a></li>
+<li><a href="#how-new-fluorescent-proteins-are-made"
+id="toc-how-new-fluorescent-proteins-are-made">2.2 How new fluorescent
+proteins are made</a></li>
+<li><a href="#fpbase" id="toc-fpbase">2.3 FPbase</a></li>
+</ul></li>
+<li><a href="#related-work" id="toc-related-work">3. Related work</a>
+<ul>
+<li><a href="#out-of-distribution-generalization-and-distribution-shift"
+id="toc-out-of-distribution-generalization-and-distribution-shift">3.1
+Out-of-distribution generalization and distribution shift</a></li>
+<li><a
+href="#out-of-distribution-evaluation-in-protein-machine-learning"
+id="toc-out-of-distribution-evaluation-in-protein-machine-learning">3.2
+Out-of-distribution evaluation in protein machine learning</a></li>
+<li><a href="#machine-learning-for-fluorescent-proteins"
+id="toc-machine-learning-for-fluorescent-proteins">3.3 Machine learning
+for fluorescent proteins</a></li>
+</ul></li>
+<li><a href="#the-fp-ood-benchmark" id="toc-the-fp-ood-benchmark">4. The
+FP-OOD benchmark</a>
+<ul>
+<li><a href="#dataset-construction" id="toc-dataset-construction">4.1
+Dataset construction</a></li>
+<li><a href="#evaluation-splits" id="toc-evaluation-splits">4.2
+Evaluation splits</a></li>
+<li><a href="#sequence-identity-matrix-and-clustering"
+id="toc-sequence-identity-matrix-and-clustering">4.3 Sequence-identity
+matrix and clustering</a></li>
+<li><a href="#representations" id="toc-representations">4.4
+Representations</a></li>
+<li><a href="#models-and-honesty-floor"
+id="toc-models-and-honesty-floor">4.5 Models and honesty floor</a></li>
+</ul></li>
+<li><a href="#experimental-setup" id="toc-experimental-setup">5.
+Experimental setup</a></li>
+<li><a href="#results" id="toc-results">6. Results</a>
+<ul>
+<li><a href="#in-distribution-everything-looks-good"
+id="toc-in-distribution-everything-looks-good">6.1 In-distribution,
+everything looks good</a></li>
+<li><a href="#the-generalization-gap-collapse-under-every-shift"
+id="toc-the-generalization-gap-collapse-under-every-shift">6.2 The
+generalization gap: collapse under every shift</a></li>
+<li><a
+href="#frozen-protein-language-model-embeddings-do-not-rescue-generalization"
+id="toc-frozen-protein-language-model-embeddings-do-not-rescue-generalization">6.3
+Frozen protein-language-model embeddings do not rescue
+generalization</a></li>
+<li><a href="#which-properties-collapse"
+id="toc-which-properties-collapse">6.4 Which properties
+collapse</a></li>
+<li><a href="#error-grows-with-distance-from-the-training-data"
+id="toc-error-grows-with-distance-from-the-training-data">6.5 Error
+grows with distance from the training data</a></li>
+<li><a href="#statistical-grounding" id="toc-statistical-grounding">6.6
+Statistical grounding</a></li>
+<li><a
+href="#fine-tuning-at-650m-and-3b-does-not-cross-the-identity-or-family-boundary"
+id="toc-fine-tuning-at-650m-and-3b-does-not-cross-the-identity-or-family-boundary">6.7
+Fine-tuning at 650M and 3B does not cross the identity or family
+boundary</a></li>
+<li><a href="#ranking-partially-survives-where-point-prediction-fails"
+id="toc-ranking-partially-survives-where-point-prediction-fails">6.8
+Ranking partially survives where point prediction fails</a></li>
+<li><a href="#leave-one-family-out-cross-validation"
+id="toc-leave-one-family-out-cross-validation">6.9 Leave-one-family-out
+cross-validation</a></li>
+<li><a
+href="#a-chromophore-aware-pooling-head-does-not-rescue-it-either"
+id="toc-a-chromophore-aware-pooling-head-does-not-rescue-it-either">6.10
+A chromophore-aware pooling head does not rescue it either</a></li>
+<li><a
+href="#the-reported-robustness-is-not-an-artifact-of-the-evaluation-convention"
+id="toc-the-reported-robustness-is-not-an-artifact-of-the-evaluation-convention">6.11
+The reported robustness is not an artifact of the evaluation
+convention</a></li>
+</ul></li>
+<li><a href="#figures" id="toc-figures">Figures</a></li>
+<li><a href="#discussion" id="toc-discussion">7. Discussion</a></li>
+<li><a href="#limitations" id="toc-limitations">8. Limitations</a></li>
+<li><a href="#reproducibility-and-artifacts"
+id="toc-reproducibility-and-artifacts">9. Reproducibility and
+artifacts</a></li>
+<li><a href="#broader-impact" id="toc-broader-impact">10. Broader
+impact</a></li>
+<li><a href="#conclusion" id="toc-conclusion">11. Conclusion</a></li>
+<li><a href="#appendix-a-full-results-tables"
+id="toc-appendix-a-full-results-tables">Appendix A — Full results
+tables</a>
+<ul>
+<li><a href="#a.1-brightness-composition-features"
+id="toc-a.1-brightness-composition-features">A.1 Brightness, composition
+features</a></li>
+<li><a href="#a.2-brightness-esm2_150m"
+id="toc-a.2-brightness-esm2_150m">A.2 Brightness, esm2_150M</a></li>
+<li><a href="#a.3-brightness-esm2_650m"
+id="toc-a.3-brightness-esm2_650m">A.3 Brightness, esm2_650M</a></li>
+<li><a href="#a.4-multi-property-sweep-random-seed-42-color_ood-r²-mae"
+id="toc-a.4-multi-property-sweep-random-seed-42-color_ood-r²-mae">A.4
+Multi-property sweep (random seed 42 → color_ood), R² / MAE</a></li>
+<li><a href="#a.5-full-bootstrap-95-ci-on-mae"
+id="toc-a.5-full-bootstrap-95-ci-on-mae">A.5 Full bootstrap 95% CI on
+MAE</a></li>
+</ul></li>
+<li><a href="#appendix-b-datasheet-for-the-fp-ood-dataset"
+id="toc-appendix-b-datasheet-for-the-fp-ood-dataset">Appendix B —
+Datasheet for the FP-OOD dataset</a></li>
+<li><a href="#appendix-c-sequence-identity-aligner"
+id="toc-appendix-c-sequence-identity-aligner">Appendix C —
+Sequence-identity aligner</a></li>
+<li><a href="#references" id="toc-references">References</a></li>
+</ul></li>
+</ul>
+</nav>
 <h1
 id="out-of-color-a-cross-family-generalization-benchmark-for-machine-learning-prediction-of-fluorescent-protein-properties">Out
 of Color: A Cross-Family Generalization Benchmark for Machine-Learning
 Prediction of Fluorescent-Protein Properties</h1>
-<p><strong>Author:</strong> Nagizaaz Shaik <strong>Status:</strong>
-DRAFT v0.2 (2026-12-21) — complete draft with verified results
-(833-protein dataset, composition + ESM-2 baselines across
-random/color/identity splits). Pending: figures, larger-PLM extension,
-reference formatting.</p>
+<p><strong>Nagizaaz Shaik</strong></p>
+<p><em>Preprint · December 2026. Code, data, splits, and a live demo:
+https://github.com/shaikn6/fp-ood-benchmark</em></p>
 <hr />
 <h2 id="abstract">Abstract</h2>
-<p>Machine-learning models that predict fluorescent-protein (FP)
-properties — emission and excitation peaks, brightness, quantum yield —
-directly from amino-acid sequence have advanced quickly, and are now
-used to guide the design of new variants. Reported accuracies, however,
-are almost always measured on random train/test splits, in which test
-sequences closely resemble training ones. For protein <em>design</em>,
-the relevant task is the opposite: predicting the properties of
-sequences that are novel — a different lineage, a shifted color, a
-chromophore the model has never seen. We ask whether current approaches
-survive that shift. We introduce the first out-of-distribution (OOD)
-generalization benchmark for FP property prediction, assembled from
-public data (FPbase, large deep-mutational-scanning sets, and
-independent red-FP collections) and equipped with a battery of
-principled splits: random, family/lineage holdout, sequence-identity
-holdout, color extrapolation, and a temporal prospective proxy. Across
-composition features and protein-language-model embeddings we report the
-<em>generalization gap</em> — the drop from random-split to OOD
-performance — and test whether models are calibrated enough to know when
-they are extrapolating. We find that brightness, modestly predictable on
-a random split (RandomForest R²=0.48), collapses to or below a
-mean-predictor baseline under color-extrapolation and sequence-identity
-shift — and that mean-pooled embeddings from a 150-million-parameter
-protein language model (ESM-2), despite clearly stronger in-distribution
-signal, collapse in the same way. Model error grows with distance from
-the training data. Random-split accuracy therefore overstates real
-design utility. We release the splits, code, and a leaderboard so that
-FP-design studies can report the OOD performance that actually governs
+<p>Machine-learning models are increasingly used to predict the
+photophysical properties of fluorescent proteins (FPs) — brightness,
+emission and excitation maxima — to accelerate the design of new
+reporters and biosensors. These models are almost always evaluated on
+random train/test splits. Fluorescent proteins, however, cluster into a
+handful of evolutionary lineages, so a random split places
+near-identical variants of the same family on both sides of the split,
+and the resulting accuracy says little about the deployment-relevant
+question: can a model trained on known FPs predict a <em>new</em> family
+or a <em>new</em> color?</p>
+<p>We introduce <strong>FP-OOD</strong>, a benchmark that measures this
+directly. Starting from 833 fluorescent proteins curated from FPbase, we
+define five evaluation splits — a random baseline, a color-extrapolation
+split, two sequence-identity holdouts (&lt;50% and &lt;30% test-to-train
+identity), and a family-cluster holdout — and pair every model with a
+naive mean-predictor baseline as an honesty floor. We evaluate six model
+families (Ridge, RandomForest, k-NN, gradient boosting, an MLP, and the
+mean baseline) across three representations: amino-acid composition and
+mean-pooled embeddings from the ESM-2 protein language model at 150M and
+650M parameters.</p>
+<p>On a random split every representation predicts brightness well above
+the mean baseline (RandomForest R²≈0.47, MAE 16 vs 24). Under
+<em>every</em> distribution shift this skill largely disappears:
+<strong>out-of-distribution R² collapses from ≈0.47 to at best 0.13, and
+to negative values on the color and strict-identity (&lt;30%)
+splits</strong> — no model retains useful skill at predicting the
+brightness of sequence-dissimilar proteins. In mean-absolute-error terms
+the picture is model-dependent and instructive: tree ensembles such as
+RandomForest fall far below the naive floor (on the &lt;30% identity
+holdout, MAE 47.7, 95% CI [44.1, 50.9], against the naive 26.6 [24.6,
+28.3]), whereas a k-nearest-neighbor or small MLP head on the
+<em>same</em> frozen features can <em>beat</em> the floor (MLP MAE 16.5)
+— not by predicting variation but by regressing toward a
+shift-appropriate constant, with R² still negative. <strong>Frozen ESM-2
+embeddings confer no out-of-distribution robustness over 21 amino-acid
+fractions</strong> (both marginal-or-negative under every shift, with no
+consistent edge to ESM-2), and <strong>fine-tuning ESM-2 end-to-end via
+LoRA at 650M and 3B parameters does not close the identity-shift gap
+either</strong> — both scales clear the naive floor only on the color
+split, and no shift yields out-of-distribution ranking skill that is
+consistent across metrics — a weak global rank correlation under color
+(Spearman ≈+0.2) does not translate into retrieving the brightest
+proteins, and the identity and family holdouts show no stable signal.
+Because 650M matches, and 3B exceeds, the scale at which concurrent work
+reports robustness, model scale alone does not explain the gap; and
+<strong>adding that work’s chromophore-position bias to the fine-tune
+does not rescue generalization either</strong> — like the generic head
+it clears the floor only on color, with no detectable effect on any
+shift (§6.10). The concurrent robust result is a Pearson correlation
+under identity-clustered cross-validation; that convention is
+discriminative — a frozen model and the concurrent work’s own baseline
+both collapse under it (frozen r 0.69→0.27), while only its fine-tuned
+model stays high — so the gap is not explained by scale, by the bias
+term in our pipeline, or by the convention alone, and its source in the
+concurrent work’s full pipeline and acknowledged leak is untested
+(§6.11). The one partial exception is retrieval: on the color split the
+handful of predicted-brightest proteins is genuinely enriched
+(hypergeometric p≈0.0004 at the top 10) even though point prediction
+fails. Finally, model error grows with distance from the training data
+(Spearman ρ=0.46, p&lt;0.001), a usable extrapolation flag. We release
+the dataset, splits, aligner, embedding and fine-tuning pipelines,
+baselines, and a leaderboard so that FP property-prediction and design
+studies can report the out-of-distribution number that actually governs
 their success.</p>
 <hr />
 <h2 id="introduction">1. Introduction</h2>
-<p>Fluorescent proteins are among the most widely used tools in the life
-sciences: fused to a gene or protein of interest, they turn an otherwise
-invisible molecular event into a measurable optical signal. Decades of
-mutagenesis have produced a palette spanning the visible spectrum, and
-the properties that matter for an experiment — emission and excitation
-wavelength, brightness, quantum yield, photostability, pH sensitivity —
-are determined by the protein’s amino-acid sequence and the chromophore
-it forms. Predicting those properties from sequence alone, and
-ultimately <em>designing</em> sequences with desired properties, is
-therefore a long-standing goal.</p>
-<p>Machine learning has made this goal newly plausible. Models trained
-on sequence-property pairs now predict FP spectra and brightness with
-useful accuracy, drawing on curated resources such as FPbase and large
-deep-mutational-scanning (DMS) datasets. Recent work spans variational
-autoencoders for FP spectra, protein-language-model (PLM) regressors
-fine-tuned to predict excitation, emission, quantum yield, extinction
-coefficient, and brightness, and generative pipelines that propose and
-rank new variants for red-shifted emission or higher brightness.
-Benchmarks of combinatorial variant landscapes with hundreds of
-thousands of measured mutants have further standardized evaluation.</p>
-<p>Yet nearly all of these results are reported on
-<strong>random</strong> train/test splits. Under a random split, a
-held-out sequence typically has close relatives in the training set, so
-a model can succeed by interpolating among near-neighbors. This is not
-the setting in which the models are actually used. A design campaign
-asks for predictions about sequences that are <em>novel by
-construction</em> — a new lineage, a color the training data barely
-covers, or a chromophore class the model has never seen. The gap between
-these two settings is exactly the regime that distribution-shift
-research warns about, and there is direct evidence it bites here: a
-recent FP-design study reports that its predictors “ran out of
-distribution” when a brightness classifier trained on green FPs was
-applied to a protein from the DsRed lineage, and the authors explicitly
-call for benchmarking how well models transfer across protein
-families.</p>
-<p>For other protein-engineering problems, this concern has been
-formalized into OOD benchmarks — for antibody developability, enzyme
-stability, and “dark” (non-homologous) proteins — and the consistent
-finding is that models which look strong on random splits degrade,
-sometimes severely, under family-level or low-identity shift. <strong>No
-comparable benchmark exists for fluorescent proteins.</strong> As a
-result, the field reports an optimistic number (random-split accuracy)
-while relying on a pessimistic one (out-of-family design accuracy) that
-is never measured.</p>
-<p>This paper closes that gap. Our contributions are:</p>
+<p>Fluorescent proteins are among the most widely used tools in modern
+cell biology. Since the cloning of <em>Aequorea victoria</em> green
+fluorescent protein (GFP) and the demonstration that it could serve as a
+genetically encoded reporter [1, 2], protein engineers have produced an
+enormous palette of variants spanning the visible spectrum, including
+monomeric red, orange, and yellow proteins derived from the
+<em>Discosoma</em> DsRed lineage, far-red proteins, and photoactivatable
+and photochromic variants [3, 4]. Each new reporter is defined by a
+handful of measurable properties — excitation and emission maxima (its
+color), molecular brightness (the product of extinction coefficient and
+fluorescence quantum yield), maturation rate, and photostability — and
+the search for variants that are simultaneously bright, correctly
+colored, and stable is a central and expensive engineering problem.</p>
+<p>Two observations make this problem attractive for machine learning,
+and one makes it treacherous. It is attractive because the mapping from
+sequence to property is exactly the kind of structured regression that
+modern models excel at, and because a public, curated database — FPbase
+[6] — provides sequences paired with measured properties. It is
+attractive, too, because the alternative is slow: new variants are found
+by rational, structure-guided mutation of the chromophore environment or
+by directed evolution over screened libraries, both of which are
+laborious. A model that could rank candidate sequences before synthesis
+would be genuinely useful.</p>
+<p>The treachery lies in how such models are evaluated. Fluorescent
+proteins are not a diverse sample of sequence space; they are a few
+tight evolutionary clusters. The overwhelming majority of entries
+descend from a small number of ancestors (the Aequorea GFP lineage and
+the DsRed lineage dominate), and within a lineage, variants frequently
+differ by only a handful of mutations. When a dataset with this
+structure is split at random, near-duplicates of the same protein land
+in both the training and test sets. A model can then score well by
+recognizing which family a test protein belongs to and reproducing that
+family’s typical property value — a form of memorization that looks like
+understanding. The number that results, the random-split R² or MAE, is
+the number almost universally reported, and it systematically overstates
+how well a model will do on the task people actually care about:
+predicting the properties of a protein that is <em>not</em> a close
+relative of anything the model has seen.</p>
+<p>This is the classic problem of distribution shift, studied at length
+in general machine learning [7, 8] and increasingly in protein modeling
+[9, 10, 11, 12], where homology-aware evaluation — holding out whole
+sequence clusters — is now recognized as the honest protocol. For
+fluorescent proteins specifically, however, there has been no dedicated
+benchmark that quantifies the gap between random-split and
+out-of-distribution performance across properties, representations, and
+shift types, and that pairs every model against a mean-predictor floor
+so that “the model learned something transferable” is a claim with
+teeth. We build that benchmark.</p>
+<h3 id="contributions">1.1 Contributions</h3>
 <ol type="1">
-<li><strong>An FP out-of-distribution benchmark.</strong> We assemble
-public FP property data and define a battery of splits that stress
-generalization rather than reward interpolation: random, family/lineage
-holdout, sequence-identity holdout (&lt;30% and &lt;50%), color
-extrapolation (train on one spectral region, test on another), and a
-temporal prospective proxy.</li>
-<li><strong>A systematic audit.</strong> We evaluate representative
-model classes — sequence-composition baselines, physicochemical
-descriptors, frozen PLM embeddings, and a fine-tuned PLM — across every
-split and property, and report the <em>generalization gap</em> (random
-minus OOD) for each.</li>
-<li><strong>An honest picture of what is predictable.</strong> We show
-that brightness, modestly predictable on a random split, collapses to or
-below a mean-predictor baseline under color and sequence-identity shift
-— for both composition features and ESM-2 embeddings — quantifying how
-much random-split numbers overstate design utility.</li>
-<li><strong>OOD-awareness diagnostics.</strong> We test whether models
-are calibrated enough to flag their own extrapolation, and we report
-design-relevant metrics (top-k retrieval of the best variants from an
-OOD pool) rather than aggregate error alone.</li>
-<li><strong>A reusable artifact.</strong> We release the splits, code,
-and a leaderboard so that future FP-design work can report the
-out-of-distribution performance that actually governs success.</li>
+<li><p><strong>A curated, documented dataset and five evaluation
+splits.</strong> From FPbase we build a clean 833-protein dataset (593
+with measured brightness) and define a random split, a
+color-extrapolation split, two sequence-identity holdouts (&lt;50%,
+&lt;30%), and a family-cluster holdout, each verified leakage-free. We
+release them with a datasheet (Appendix B).</p></li>
+<li><p><strong>A rigorous out-of-distribution evaluation</strong> of six
+model families across three representations, with a naive mean-predictor
+as an explicit honesty floor and bootstrap 95% confidence intervals on
+the headline metric, so that “beats the baseline” is a statistically
+grounded statement rather than a point estimate.</p></li>
+<li><p><strong>The finding that neither frozen nor fine-tuned ESM-2 — up
+to 3B parameters — confers out-of-distribution robustness.</strong>
+Frozen, mean-pooled ESM-2 embeddings (150M and 650M) markedly improve
+in-distribution accuracy but collapse to marginal-or-negative OOD R²
+under every shift, no better than 21 amino-acid fractions; and LoRA
+fine-tuning ESM-2 at 650M and 3B parameters (3 seeds each) does not
+close the identity- or family-shift gap. Because 650M matches, and 3B
+exceeds, the scale at which concurrent work (FluorCode) reports
+robustness from a LoRA fine-tune with a chromophore-aware head, our
+result rules out model scale as the missing ingredient; and adding that
+chromophore-aware head to our fine-tune (§6.10) does not rescue
+generalization either. Moreover FluorCode’s robust figures are Pearson
+correlations under identity-clustered cross-validation (from both
+gradient boosting on its LoRA embeddings and its chromophore-head
+model); that convention is discriminative — a frozen model and
+FluorCode’s own baseline both collapse under it — so the remaining
+candidates are its full fine-tuning pipeline and a soft leak it bounds
+only for wavelength error (§6.3, §6.7, §6.10, §6.11).</p></li>
+<li><p><strong>A calibration result.</strong> Model error grows
+monotonically with distance to the nearest training protein (Spearman
+ρ=0.46, p&lt;0.001), showing that a simple distance signal can flag when
+a model is extrapolating — a practical safeguard for design
+campaigns.</p></li>
+<li><p><strong>A reproducible artifact ecosystem.</strong> Public
+dataset and notebook on Kaggle, code and data on GitHub, and a live demo
+on Hugging Face, so the benchmark can be used, not just read.</p></li>
 </ol>
-<p>We stress at the outset what this paper is and is not. It is an
-evaluation study, conducted entirely in silico on public data; it
-introduces no new wet-lab measurements. Its value is in measuring,
-rigorously and for the first time in this domain, how far current FP
-property predictors can be trusted when they are used the way
-practitioners actually use them — to reach beyond the data they were
-trained on.</p>
+<h3 id="relationship-to-concurrent-work-fluorcode">1.2 Relationship to
+concurrent work (FluorCode)</h3>
+<p>We note at the outset that a closely related and concurrent effort,
+<strong>FluorCode</strong> [16] (an ICML 2026 workshop paper), applies
+sequence-identity-clustered cross-validation to FPbase and likewise
+reports that random cross-validation overstates performance. FluorCode
+predicts excitation, emission, and brightness with a LoRA-fine-tuned
+ESM-2 (650M) and a chromophore-aware attention-pooling head, and finds
+that this <em>fine-tuned</em> model remains robust under 50%-identity
+clustering while an alignment baseline collapses. Our work is
+complementary rather than redundant in three ways: (i) we add
+color-held-out and family-held-out splits, which FluorCode does not
+report; (ii) we add an explicit mean-predictor honesty floor and a
+distance-versus-error calibration analysis; and (iii) our central
+representation finding — that <em>frozen</em> ESM-2 embeddings do
+<strong>not</strong> generalize — extends to fine-tuning at FluorCode’s
+own scale: a LoRA fine-tune at 650M — the backbone FluorCode uses — and
+at 3B does not recover robustness on our identity or family splits
+(§6.7). FluorCode’s end-to-end model pairs the 650M LoRA with a
+chromophore-aware pooling head; we add its chromophore-position bias to
+our fine-tune and find it does not rescue any split (§6.10). Two facts
+narrow the gap further: FluorCode’s robust brightness figures (r≈0.90
+from gradient boosting on its LoRA embeddings, r≈0.96 from its
+chromophore-head model) are Pearson <em>correlations</em> under
+≥50%-identity clustering — a different metric and a differently
+constructed split from our R²/MAE readout on a &lt;50% holdout — and
+that convention is discriminative, collapsing a frozen model and
+FluorCode’s own baseline alike (§6.11); its acknowledged soft leak is
+bounded only for wavelength error. What remains, then, is neither model
+scale nor the specialized bias but FluorCode’s full pipeline and
+evaluation — recipe, targets, dataset, clustering, and acknowledged leak
+— which our experiments narrow but do not isolate (§6.7, §6.10,
+§6.11).</p>
 <hr />
-<h2 id="related-work">2. Related work</h2>
-<p><strong>Predicting FP properties from sequence.</strong> Several
-lines of work map FP sequence to spectral and photophysical properties.
-A variational autoencoder restricted to chromophore-proximal residues
-predicts emission wavelength, extinction coefficient, and fluorescence
-lifetime from FPbase sequences despite small sample sizes (Biophysical
-Journal, 2021). Protein-language-model regressors push this further:
-FluorCode fine-tunes PLMs with LoRA to predict excitation and emission
-maxima, quantum yield, extinction coefficient, pKa, and brightness,
-drawing training data directly from the FPbase API. Language-model
-approaches have also been applied to avGFP brightness
-(arXiv:2407.20534). A consistent observation across these studies is
-that peak-wavelength properties are more predictable than brightness,
-which remains the hardest target. Crucially, all report random-split
-accuracy.</p>
-<p><strong>Designing FP variants.</strong> Beyond prediction, generative
-and guided-design methods propose new variants. A 2025
-sequence-to-function study compiles red-FP variants and designs single
-mutants with red-shifted emission, large Stokes shifts, or
-parental-level brightness (bioRxiv 2025.12.05.690496). KL-bounded
-generative networks were benchmarked on designing brighter avGFP
-variants using the Sarkisyan et al. (2016) local fitness landscape of
-~50,000 measured mutants. FPGuide steers protein generation across
-multiple fluorescence targets; notably, it documents an
-<em>out-of-distribution failure</em> — a brightness classifier trained
-on green FPs applied to a DsRed-lineage protein — and calls for
-cross-family benchmarking of such predictors, which directly motivates
-this work.</p>
-<p><strong>Benchmarks.</strong> Combinatorial-variant benchmarks such as
-CombinGym bundle deep-mutational-scanning landscapes (400k+ variants,
-including the eqFP611 fluorescence landscape across blue/red). General
-protein benchmarks — PEER (arXiv:2206.02096) and ProteinGym — include a
-fluorescence (GFP-fitness) task. These standardize <em>measurement</em>
-but evaluate predominantly within-landscape or on random/assay splits,
-not across FP families.</p>
-<p><strong>Out-of-distribution generalization in protein ML.</strong>
-Distribution shift is a recognized failure mode for sequence models.
-Benchmarks exist for antibody developability (Antibody DomainBed,
-arXiv:2407.21028), enzyme stability (where error is attributed largely
-to concept shift across enzyme families), and “dark” non-homologous
-proteins; ProteinGym assay-level splits at &lt;30% identity show that
-performance drops and structure-based methods degrade more gracefully.
-These establish the methodology — family holdouts, identity-threshold
-splits — that we adapt. <strong>To our knowledge no such benchmark
-exists for fluorescent proteins</strong>, which is the gap this paper
-fills.</p>
-<h2 id="the-fp-ood-benchmark">3. The FP-OOD benchmark</h2>
-<p><strong>Data.</strong> We query the public FPbase REST API
-(<code>/api/proteins/</code>), which returned 1,042 proteins. Each
-protein carries a sequence and one or more spectral states with
-excitation and emission peaks, quantum yield, extinction coefficient,
-and, where available, a brightness value; when brightness is absent we
-compute it as quantum yield × extinction coefficient / 1000. We keep
-proteins with a valid amino-acid sequence and a numeric emission peak,
-take the first state with a numeric emission peak per protein, and drop
-duplicate sequences, leaving <strong>833 proteins</strong> (593 with
-brightness). Emission-peak color classes are blue (&lt;485 nm, n=83),
-green (485–565 nm, n=493), and red (&gt;565 nm, n=257).</p>
-<p><strong>Splits.</strong> The benchmark replaces the usual single
-random split with a battery that stresses generalization: -
-<em>Random</em> — 80/20 (seed 42), the optimistic reference. - <em>Color
-extrapolation</em> — train on blue+green, test on red. -
-<em>Sequence-identity holdout</em> — hold out whole sequence clusters so
-that no test protein exceeds 50% (resp. 30%) identity to any training
-protein. Identity is a full pairwise percent-identity matrix from a
-semi-global aligner (identical columns / length of the shorter
-sequence); clustering is single-linkage at the threshold. -
-<em>Family/lineage</em> — intended but unavailable from the public API
-(no lineage field); the identity holdout is its proxy.</p>
-<h2 id="experimental-setup">4. Experimental setup</h2>
-<p><strong>Representations.</strong> We compare two. (i)
-<em>Composition</em>: the 20-dimensional amino-acid composition plus
-sequence length (21 features), deterministic and alignment-free. (ii)
-<em>ESM-2 embeddings</em>: mean-pooled last-hidden-state vectors from
-the 150M-parameter protein language model
-<code>esm2_t30_150M_UR50D</code> (640-dim), computed once per sequence
-on CPU. Both are evaluated on identical splits so the representation is
-the only variable.</p>
-<p><strong>Models.</strong> For each representation, target, and split
-we train Ridge regression and a RandomForest regressor (scikit-learn
-defaults, seed 42), plus a DummyRegressor (predict the training mean) as
-an honesty floor.</p>
-<p><strong>Targets.</strong> Emission peak (nm) and brightness. Emission
-peak under color extrapolation is a sanity anchor only, since its range
-is removed from training by construction; brightness is the headline
-target.</p>
-<p><strong>Metrics.</strong> Per split and target we report R² and mean
-absolute error on the held-out set, and the <em>generalization gap</em>
-(random minus shifted). For out-of-distribution awareness we correlate
-each test point’s distance to its nearest training neighbor with the
-model’s absolute error (Spearman).</p>
-<h2 id="results">5. Results</h2>
-<h3
-id="emission-peak-predictable-in-distribution-impossible-to-extrapolate-verified-2026-12-21">5.1
-Emission peak: predictable in-distribution, impossible to extrapolate
-(verified 2026-12-21)</h3>
-<p>Dataset: 833 FPbase proteins with a valid sequence and numeric
-emission peak (593 with brightness); color balance blue 83 / green 493 /
-red 257. With 21-dim composition features, emission peak is well
-predicted on a random split but — as expected — cannot be extrapolated
-once the red range is held out of training:</p>
+<h2 id="background">2. Background</h2>
+<h3 id="fluorescent-proteins-and-their-properties">2.1 Fluorescent
+proteins and their properties</h3>
+<p>A fluorescent protein absorbs light at its excitation maximum and
+re-emits it, red-shifted, at its emission maximum; the difference is the
+Stokes shift. The intensity of the signal is captured by the
+<strong>molecular brightness</strong>, conventionally defined as the
+extinction coefficient (how strongly the protein absorbs) multiplied by
+the fluorescence quantum yield (the fraction of absorbed photons
+re-emitted), divided by 1000 for convenience. Brightness is the property
+that most directly determines whether a reporter is usable in a given
+imaging setting, and it is the property we take as our headline target
+because it is both practically central and genuinely hard: it depends on
+the detailed electronic environment of the chromophore, which is
+sensitive to mutations far from the chromophore itself.</p>
+<h3 id="how-new-fluorescent-proteins-are-made">2.2 How new fluorescent
+proteins are made</h3>
+<p>New variants arise by two routes. In <strong>rational
+design</strong>, a protein engineer uses structural knowledge to mutate
+residues around the chromophore in the hope of shifting color or raising
+brightness. In <strong>directed evolution</strong>, large libraries of
+random mutants are screened for improved properties over several rounds.
+Both routes are constrained by a harsh fact established quantitatively
+by Sarkisyan et al., who measured the fluorescence of tens of thousands
+of avGFP mutants and found pervasive epistasis: most mutations reduce
+fluorescence, and their effects combine non-additively, so that stacking
+individually tolerated mutations often extinguishes the protein entirely
+[5]. The functional region of sequence space around any given FP is
+therefore narrow and rugged, which is precisely why a predictive model
+that could pre-screen candidates would be valuable — and why a model
+that only works on close relatives of its training set is of limited
+help.</p>
+<h3 id="fpbase">2.3 FPbase</h3>
+<p>FPbase is the community-maintained database of fluorescent proteins
+[6]. It is editable by the research community, stores more than twenty
+characteristics per protein with literature citations and version
+history, and exposes a REST API. It is the de facto source of
+sequence-paired property data for data-driven FP work, including this
+paper and FluorCode [16]. A structural feature of FPbase matters for
+everything that follows: it is small (low thousands of entries, far
+fewer with any given property measured) and heavily clustered into a few
+lineages. Any model trained on it is therefore trained on a highly
+non-uniform sample of protein space, and the evaluation protocol must
+account for that.</p>
+<hr />
+<h2 id="related-work">3. Related work</h2>
+<h3 id="out-of-distribution-generalization-and-distribution-shift">3.1
+Out-of-distribution generalization and distribution shift</h3>
+<p>Standard supervised learning assumes that test data are drawn from
+the same distribution as the training data. When that assumption fails,
+models that score well on a random held-out split can fail badly on
+shifted data. The WILDS benchmark assembled ten real-world
+distribution-shift datasets — spanning shifts across hospitals, cameras,
+molecular scaffolds, and time — and showed that standard-trained models
+degrade substantially out-of-distribution, with the gap persisting even
+under existing robustness methods [7]. DomainBed reached a sobering
+complementary conclusion: under rigorous, standardized model selection,
+a carefully tuned empirical-risk-minimization baseline matched or beat
+nine specialized domain-generalization algorithms [8]. The shared lesson
+is that the evaluation protocol — how data are split and how models are
+selected — matters as much as the model, and that reporting
+in-distribution numbers for an out-of-distribution task is a
+methodological error, not merely an optimistic one.</p>
+<p>Fluorescent-protein data exhibit exactly the structure these
+benchmarks warn about. A random split mixes near-identical lineage
+members across train and test; the deployment task is extrapolation to
+new families and new colors, a covariate and label shift organized by
+evolutionary distance. The random-split number is therefore not a
+conservative estimate of deployment performance — it is a largely
+unrelated quantity.</p>
+<h3 id="out-of-distribution-evaluation-in-protein-machine-learning">3.2
+Out-of-distribution evaluation in protein machine learning</h3>
+<p>Homology-aware evaluation is by now standard in protein ML, though
+its strictness varies. TAPE’s remote-homology task holds out whole
+evolutionary groups [9]. FLIP provides multiple splits per fitness
+landscape designed to probe low-resource and extrapolative regimes, such
+as training on few-mutation variants and testing on many-mutation
+variants [10]; FLIP2 extends this to new datasets, including
+light-sensitive proteins, and reports that simpler models often match or
+beat fine-tuned protein language models under its shifts [11].
+ProteinGym’s supervised track uses random, contiguous, and modulo
+cross-validation schemes — position-based extrapolation rather than
+identity or family holdout [12]. PEER is a broad multi-task benchmark of
+protein-understanding tasks [13]. Outside fitness prediction,
+identity-clustered splits are used specifically to expose inflated
+performance: GRIMM assigns whole sequence clusters to single partitions
+because redundancy in public datasets inflates results [14]; related
+reanalyses show predictors degrade sharply on dissimilar inputs — enzyme
+turnover-number (k_cat) predictions become unreliable below roughly 60%
+identity to the training set [18] — and antibody studies advocate
+distance-based out-of-distribution splits that expose this gap [19]. The
+ESM-2 family of protein language models [15] is the default
+sequence-representation backbone, and whether its embeddings generalize
+out-of-distribution is an open and actively contested question — FLIP2,
+for instance, finds that fine-tuned language models do not reliably beat
+simple baselines under shift [11].</p>
+<h3 id="machine-learning-for-fluorescent-proteins">3.3 Machine learning
+for fluorescent proteins</h3>
+<p>Machine-learning work specific to fluorescent proteins is recent and
+fragmented. The Sarkisyan et al. avGFP fitness landscape [5] is the
+foundational dataset, but it is single-lineage and mutation-level, not a
+cross-family property benchmark. Guo and Che train transformer models on
+a large proprietary corpus (~140k sequences, ~30k avGFP) to predict and
+design bright avGFP variants [17]. A December 2025 preprint compiles red
+fluorescent proteins and predicts emission, Stokes shift, and brightness
+with sequence-to-function models [20]. The closest prior work is
+<strong>FluorCode</strong> [16], an ICML 2026 workshop paper that
+fine-tunes ESM-2 (650M) with LoRA and a chromophore-aware pooling head
+on FPbase data, predicts excitation/emission/brightness, and evaluates
+with MMseqs2 group K-fold cross-validation at 90/70/50% identity
+alongside random cross-validation, reporting that the fine-tuned model
+stays robust under clustering while an alignment baseline collapses.</p>
+<p>To our knowledge, no prior work provides a fluorescent-protein
+benchmark with held-out <strong>color</strong> and
+<strong>family</strong> splits together with a mean-predictor honesty
+floor and an analysis of error as a function of distance from the
+training data. FluorCode establishes that identity-clustered evaluation
+is necessary and that fine-tuning can preserve performance; we establish
+how far the gap extends across shift types and properties, that frozen
+embeddings do not close it, and that error is predictable from distance.
+We cite FluorCode as the closest prior art and are careful not to claim
+its result as ours.</p>
+<hr />
+<h2 id="the-fp-ood-benchmark">4. The FP-OOD benchmark</h2>
+<h3 id="dataset-construction">4.1 Dataset construction</h3>
+<p>We queried the FPbase REST API (<code>/api/proteins/</code>) and, for
+each protein, took its first listed spectral state, dropped entries
+without a valid amino-acid sequence or numeric emission maximum, and
+removed duplicate sequences. This yields <strong>833 unique
+proteins</strong>, each with a name, sequence, excitation maximum, and
+emission maximum; 686 additionally have a quantum yield, 602 an
+extinction coefficient, and <strong>593 a molecular brightness</strong>
+(computed as extinction × quantum-yield / 1000 where not directly
+provided). The dataset passes the integrity checks one would demand of
+it: every name and sequence is unique, every sequence contains only
+valid amino-acid characters, and emission exceeds excitation for 100% of
+entries (a positive Stokes shift, as physics requires). Color balance,
+by emission maximum, is 83 blue (&lt;485 nm), 493 green (485–565 nm),
+and 257 red (&gt;565 nm). Mean brightness differs markedly by color —
+green 45.1, red 20.6, blue 17.0 — which foreshadows why color
+extrapolation is hard. The full datasheet is given in Appendix B.</p>
+<h3 id="evaluation-splits">4.2 Evaluation splits</h3>
+<p>All splits are defined on the 593-protein brightness subset for the
+headline target, and verified leakage-free (zero index overlap between
+train and test). Table 1 summarizes them.</p>
+<p><strong>Table 1. Evaluation splits (brightness subset,
+n=593).</strong></p>
 <table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
 <thead>
 <tr>
-<th>Model</th>
 <th>Split</th>
-<th>R²</th>
-<th>MAE (nm)</th>
+<th>Construction</th>
+<th>n_train / n_test</th>
+<th>Max test–train identity</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Ridge</td>
 <td>random</td>
-<td>0.603</td>
-<td>30.9</td>
+<td>80/20, 5 seeds</td>
+<td>475 / 118</td>
+<td>— (near-duplicates allowed)</td>
 </tr>
 <tr>
-<td>RandomForest</td>
-<td>random</td>
-<td>0.638</td>
-<td>19.0</td>
+<td>color_ood</td>
+<td>train blue+green, test red</td>
+<td>375 / 218</td>
+<td>0.996 (color shift, not identity)</td>
 </tr>
 <tr>
-<td>Ridge</td>
-<td>color-OOD</td>
-<td>−7.79</td>
-<td>123.5</td>
+<td>identity &lt;50%</td>
+<td>hold out clusters so no test protein &gt;50% identity to any train
+protein</td>
+<td>486 / 107</td>
+<td>0.470</td>
 </tr>
 <tr>
-<td>RandomForest</td>
-<td>color-OOD</td>
-<td>−7.21</td>
-<td>119.9</td>
+<td>identity &lt;30%</td>
+<td>same, &lt;30%</td>
+<td>537 / 56</td>
+<td>0.233</td>
+</tr>
+<tr>
+<td>family</td>
+<td>single-linkage clusters at 40% identity, whole clusters held
+out</td>
+<td>413 / 180</td>
+<td>0.391</td>
 </tr>
 </tbody>
 </table>
-<p>The color-extrapolation collapse here is <em>partly tautological</em>
-— the target’s own range is removed from training — so we report it only
-as a sanity anchor, not a headline. The scientifically interesting
-target is <strong>brightness</strong>, which is <em>not</em> the split
-variable yet still collapses under shift; §5.2 examines it in depth,
-including whether a protein language model fares any better. (Red
-proteins occupy a lower brightness regime, mean 20.6 vs green 45.1, so a
-model trained on green/blue cannot anticipate them.)</p>
-<h3
-id="brightness-collapses-under-shift-and-esm-2-collapses-with-it-verified-2026-12-21">5.2
-Brightness collapses under shift — and ESM-2 collapses with it (verified
-2026-12-21)</h3>
-<p>Brightness is the headline target (593 labeled proteins). We evaluate
-two representations on <strong>identical</strong> splits: the
-21-dimensional composition features of §4, and mean-pooled embeddings
-from <strong>ESM-2 (<code>esm2_t30_150M_UR50D</code>, 640-dim)</strong>,
-a 150-million-parameter protein language model. Each is run through
-Ridge, RandomForest, and a Naive mean-predictor — the honesty floor,
-since a model that cannot beat the training mean has learned nothing
-transferable. The identity splits hold out whole sequence clusters so
-that no test protein exceeds 50% (resp. 30%) identity to any training
-protein; we verified against the full pairwise-identity matrix that this
-property holds exactly (max test-to-train identity 0.470 and 0.233, zero
-train/test overlap).</p>
-<p><strong>Composition features</strong> (R² / MAE):</p>
+<ul>
+<li><strong>random</strong> is the conventional protocol and our
+in-distribution reference. We run it with five seeds (42, 0, 1, 2, 3)
+and report mean ± standard deviation, because single-seed random-split
+numbers are themselves noisy.</li>
+<li><strong>color_ood</strong> trains on blue and green proteins and
+tests on red. It is a deliberate label/covariate shift. For the
+emission-maximum target it is partly tautological (the red range is
+removed from training), so we treat it as a sanity anchor for em_max but
+as a genuine test for brightness, quantum yield, and extinction
+coefficient, which are not the split variable.</li>
+<li><strong>identity &lt;50% / &lt;30%</strong> hold out whole sequence
+clusters so that no test protein exceeds the stated identity to any
+training protein. Clusters are built from a full pairwise
+percent-identity matrix (§4.3). These are the homology-aware splits that
+the protein-ML literature recommends [9, 10, 14].</li>
+<li><strong>family_cluster</strong> groups proteins into approximate
+families by single-linkage agglomerative clustering on the identity
+matrix (distance = 1 − identity, cut at 40% identity) and holds out
+whole clusters with a grouped shuffle split. We discuss its limitations
+candidly in §6.3 and §8: FPbase’s lineage imbalance means a clean family
+split is intrinsically difficult.</li>
+</ul>
+<h3 id="sequence-identity-matrix-and-clustering">4.3 Sequence-identity
+matrix and clustering</h3>
+<p>MMseqs2 and CD-HIT were unavailable in our environment, so we
+implemented a semi-global (Needleman–Wunsch-style) aligner in C
+(<code>nwid.c</code>, compiled to <code>libnwid.dylib</code>) and
+computed the full 593×593 pairwise percent-identity matrix. The identity
+holdouts and the family clusters are both derived from this matrix.
+Appendix C gives the aligner’s scoring and validation. We verified the
+holdout property directly: the maximum test-to-train identity is 0.470
+for the &lt;50% split and 0.233 for the &lt;30% split, and there is zero
+train/test index overlap on any split.</p>
+<h3 id="representations">4.4 Representations</h3>
+<p>We compare three sequence representations, held fixed across all
+models and splits so that representation is the only variable:</p>
+<ul>
+<li><strong>composition</strong> — the 20 amino-acid fractions plus
+sequence length (21 features), deterministic and alignment-free.</li>
+<li><strong>esm2_150M</strong> — mean-pooled final-layer embeddings of
+<code>facebook/esm2_t30_150M_UR50D</code> (640-dim).</li>
+<li><strong>esm2_650M</strong> — mean-pooled final-layer embeddings of
+<code>facebook/esm2_t33_650M_UR50D</code> (1280-dim).</li>
+</ul>
+<p>Both ESM-2 representations are <strong>frozen</strong> here: we
+extract embeddings once and do not fine-tune the backbone (end-to-end
+LoRA fine-tuning is evaluated separately in §6.7). This is the common,
+cheap way practitioners use protein language models, and it is exactly
+the regime our central finding concerns. Embeddings were computed once
+on CPU for all 833 proteins and cached.</p>
+<h3 id="models-and-honesty-floor">4.5 Models and honesty floor</h3>
+<p>For each representation, split, and target we train Ridge regression,
+a RandomForest, a k-nearest-neighbor regressor (k=5), a
+HistGradientBoosting regressor (HGB), and a small MLP (two hidden
+layers, 128–64, early stopping), all at scikit-learn defaults with seed
+42, standardizing features (fit on train only) for the scale-sensitive
+models (Ridge, k-NN, MLP). We additionally train a
+<strong>DummyRegressor</strong> that always predicts the training-set
+mean. This mean-predictor is the <strong>honesty floor</strong>: a model
+that cannot beat it on a given split has learned nothing transferable
+for that split, regardless of its R². We report R² and mean absolute
+error (MAE), and for the headline cells a bootstrap 95% confidence
+interval on MAE (1000 resamples of the test set, seed 0).</p>
+<hr />
+<h2 id="experimental-setup">5. Experimental setup</h2>
+<p>All experiments run locally; every reported number comes from an
+executed run, and the complete record is released as
+<code>results_full.json</code>. The full cross-product — 3
+representations × 6 models × 5 splits for brightness, plus a
+multi-property sweep (emission, quantum yield, extinction coefficient)
+on the random and color splits — is in Appendix A. In the main text we
+foreground <strong>tree ensembles (RandomForest and HGB)</strong> for
+the representation comparison. This is a deliberate methodological
+choice: a linear model on raw high-dimensional embeddings is
+mis-specified. An unregularized Ridge on 1280-dimensional standardized
+ESM-2 features extrapolates catastrophically under shift (MAE up to 465
+on the &lt;30% split; Appendix A), which tells us about linear
+extrapolation in high dimensions, not about the representation. Tree
+ensembles are scale-free and robust to dimensionality, so they isolate
+the effect of interest; where linear behavior is informative
+(composition features, 21-dim) we report Ridge too. The full six-model ×
+three-representation table is in Appendix A, and because the
+out-of-distribution <em>MAE</em> ranking turns out to be head-dependent
+(§6.2) — a k-NN or MLP head beats the naive floor where a tree ensemble
+collapses — we take <em>R²</em>, which collapses to marginal-or-negative
+values under every shift (best 0.13, negative on the color and &lt;30%
+splits), as the primary out-of-distribution metric and read MAE against
+it.</p>
+<hr />
+<h2 id="results">6. Results</h2>
+<h3 id="in-distribution-everything-looks-good">6.1 In-distribution,
+everything looks good</h3>
+<p>On the random split, every representation predicts brightness well
+above the mean baseline (Table 2). The RandomForest reaches R²=0.47 (MAE
+16.1) with composition features, essentially matched by HGB (0.47 /
+16.1) and by both ESM-2 representations (150M 0.43 / 17.1; 650M 0.40 /
+17.9). The mean baseline sits at R²≈0 by construction (MAE 24.8). On the
+bootstrap, the composition RandomForest’s MAE of 15.5 [12.5, 19.2] does
+not overlap the naive baseline’s 24.3 [20.9, 28.8]: in-distribution, the
+models are genuinely and significantly better than guessing the average.
+This is the number that is conventionally reported, and taken alone it
+tells an encouraging story.</p>
+<p><strong>Table 2. Brightness, random split (mean ± sd over 5 seeds),
+R² / MAE.</strong></p>
 <table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Representation</th>
+<th>Ridge</th>
+<th>RF</th>
+<th>HGB</th>
+<th>Naive</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>composition</td>
+<td>0.22 / 21.1</td>
+<td><strong>0.47 / 16.1</strong></td>
+<td>0.47 / 16.1</td>
+<td>−0.00 / 24.8</td>
+</tr>
+<tr>
+<td>esm2_150M</td>
+<td>—</td>
+<td>0.43 / 17.1</td>
+<td>0.43 / 16.6</td>
+<td>−0.00 / 24.8</td>
+</tr>
+<tr>
+<td>esm2_650M</td>
+<td>—</td>
+<td>0.40 / 17.9</td>
+<td>0.47 / 16.4</td>
+<td>−0.00 / 24.8</td>
+</tr>
+</tbody>
+</table>
+<p>(Ridge on frozen embeddings is omitted here as mis-specified; see §5
+and Appendix A.)</p>
+<h3 id="the-generalization-gap-collapse-under-every-shift">6.2 The
+generalization gap: collapse under every shift</h3>
+<p>The encouraging story does not survive contact with distribution
+shift. Table 3 reports the RandomForest across representations and
+splits against the naive floor. On the random split every representation
+beats the floor; on <em>every</em> shifted split, by MAE, they tie or
+lose to it. On the strictest identity holdout (&lt;30%), the composition
+RandomForest’s MAE of 47.7 [44.1, 50.9] is nearly double the naive
+baseline’s 26.6 [24.6, 28.3] — a gap whose bootstrap intervals do not
+overlap, so the model is <em>significantly worse than predicting the
+average</em>. The apparent skill of §6.1 was interpolation among
+near-neighbors; once the neighbors are removed, these models carry no
+transferable signal and are actively harmed by their own learned
+structure.</p>
+<p><strong>Table 3. Brightness, RandomForest across splits (R² / MAE),
+with the naive floor. Bold marks the only regime where models beat the
+floor.</strong></p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
 <thead>
 <tr>
 <th>Split</th>
-<th>Ridge</th>
-<th>RandomForest</th>
+<th>comp</th>
+<th>esm2_150M</th>
+<th>esm2_650M</th>
 <th>Naive</th>
-<th>n_tr/te</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>random</td>
-<td>0.06 / 23.5</td>
-<td><strong>0.48 / 15.5</strong></td>
-<td>0.00 / 24.3</td>
-<td>475/118</td>
+<td><strong>0.47 / 16.1</strong></td>
+<td><strong>0.43 / 17.1</strong></td>
+<td><strong>0.40 / 17.9</strong></td>
+<td>−0.00 / 24.8</td>
 </tr>
 <tr>
-<td>color-OOD</td>
-<td>−1.34 / 28.2</td>
+<td>color_ood</td>
 <td>−1.27 / 26.3</td>
+<td>−0.96 / 26.0</td>
+<td>−0.88 / 25.2</td>
 <td>−0.87 / 26.1</td>
-<td>375/218</td>
 </tr>
 <tr>
 <td>identity &lt;50%</td>
-<td>0.07 / 34.0</td>
 <td>−0.55 / 48.3</td>
+<td>−0.34 / 46.9</td>
+<td>−0.53 / 50.2</td>
 <td>−0.01 / 34.8</td>
-<td>486/107</td>
 </tr>
 <tr>
 <td>identity &lt;30%</td>
-<td>−12.4 / 27.8</td>
 <td>−27.5 / 47.7</td>
+<td>−35.1 / 52.9</td>
+<td>−57.3 / 68.2</td>
 <td>−7.81 / 26.6</td>
-<td>537/56</td>
+</tr>
+<tr>
+<td>family</td>
+<td>−0.15 / 28.7</td>
+<td>0.06 / 25.2</td>
+<td>0.04 / 26.5</td>
+<td>−0.05 / 25.5</td>
 </tr>
 </tbody>
 </table>
-<p><strong>ESM-2 embeddings</strong> (R² / MAE):</p>
+<p>Two reading notes, both important for how this result is interpreted.
+First, out of distribution the R² collapses from ≈0.47 to
+marginal-or-negative for every model (full per-model table in Appendix
+A): it is negative for all models on the color and &lt;30% identity
+splits, and never exceeds 0.13 on any shift (reached by a k-NN head on
+the &lt;50% split) — against the random-split 0.47. The encouraging
+in-distribution number simply does not survive, and this — not any
+single MAE value — is the robust claim; the absolute-error comparisons
+below are read against it.</p>
+<p>Second, the collapse <em>in MAE</em> is model-class-dependent, and
+honesty requires saying so plainly. Tree ensembles (RandomForest, HGB)
+and Ridge collapse hardest, which is why we foreground them. But k-NN
+and a small MLP on the <em>frozen ESM-2</em> features actually beat the
+naive MAE on the shift splits — on the &lt;30% holdout the 150M MLP
+reaches MAE 16.5 and k-NN 21.5, against the naive 26.6 (Appendix A.2).
+This is calibration, not generalization, and seeing why requires
+comparing against the <em>per-split</em> naive-R² floor rather than
+against zero. Because the held-out proteins sit far from the training
+mean, that floor is itself deeply negative on the shifted splits (−0.87
+on color, −7.81 on the &lt;30% identity holdout; §6.7), so a negative R²
+does not by itself prove a model has failed to beat the baseline — on
+the &lt;30% holdout these frozen heads (R² −4.9 for k-NN, −5.6 for the
+MLP) in fact edge <em>above</em> the −7.81 floor. What settles the
+question is ranking: a model with transferable skill should order
+held-out proteins by brightness, and by that test (§6.8) only the color
+split retains a usable signal while the identity and family splits do
+not. The MAE advantage of a k-NN or MLP head comes from shrinking its
+outputs toward the shifted test regime — lower absolute error without
+saying <em>which</em> protein is brighter — so we treat
+MAE-versus-the-train-mean as a calibration statistic and read skill off
+the rank metrics. A reader who cares about MAE alone should note that
+the model and representation that minimize it out of distribution (a
+k-NN or MLP head) are <em>not</em> the ones that maximize
+in-distribution accuracy (tree ensembles), which is itself a warning
+against reading one random-split number as a model’s OOD merit.</p>
+<h3
+id="frozen-protein-language-model-embeddings-do-not-rescue-generalization">6.3
+Frozen protein-language-model embeddings do not rescue
+generalization</h3>
+<p>The natural hope is that a large protein language model, having seen
+tens of millions of sequences, encodes a representation that transfers
+across families where amino-acid composition cannot. It does not — at
+least not frozen. Across Table 3, the 650M ESM-2 model is no more robust
+than 21 amino-acid fractions: on the identity &lt;30% split it is in
+fact worse (MAE 68.2 vs composition 47.7), and on the color and family
+splits it sits at the naive floor just like composition. The improvement
+ESM-2 provides is confined to the in-distribution regime (§6.1), exactly
+where it is least needed. Scaling from 150M to 650M parameters does not
+change this.</p>
+<p>This is where our result meets FluorCode’s [16]. FluorCode reports
+that a <em>fine-tuned</em> ESM-2 (650M, LoRA, chromophore-aware pooling)
+remains robust under 50%-identity clustering. The obvious question is
+whether fine-tuning is the missing ingredient, so we tested it directly,
+at FluorCode’s own scale and beyond (§6.7). A LoRA fine-tune at 650M —
+FluorCode’s exact backbone — and at 3B did <strong>not</strong> recover
+robustness: both clear the naive floor only on the color split, and no
+shift yields ranking skill that is consistent across metrics (§6.7).
+Because adding parameters from 650M to 3B changes nothing, the gap
+between our null result and FluorCode’s positive one cannot be explained
+by model scale; the remaining candidate is the adaptation method — a
+chromophore-aware pooling head and training protocol versus our
+annotation-free attention head — which we flag as the open variable
+rather than resolve. For practitioners who reach for a protein language
+model as a drop-in <em>frozen</em> feature extractor, by far the cheaper
+and more common usage, the cautionary implication stands firmly: frozen
+PLM features look excellent on a random split and carry no transferable
+ranking signal out of distribution.</p>
+<h3 id="which-properties-collapse">6.4 Which properties collapse</h3>
+<p>The collapse is a property of the data geometry, not of brightness
+alone. Table 4 reports the composition RandomForest for four targets
+under the random and color splits. Emission maximum is highly
+predictable in-distribution (R²=0.73) but collapses under color
+extrapolation — though here the collapse is partly tautological, since
+the color split removes the target’s own range, so we read it only as a
+sanity anchor. Brightness and quantum yield are the informative cases:
+both are moderately predictable in-distribution (R²=0.48 and 0.39) and
+both fall to or below the naive floor under color shift. Extinction
+coefficient is the exception that proves the structure: it is only
+weakly predictable to begin with (R²=0.32) and barely moves under shift,
+sitting near the mean baseline in both regimes — a property the models
+never really learned cannot be said to collapse.</p>
+<p><strong>Table 4. Composition RandomForest across properties (R²),
+random → color_ood, with the naive floor under color_ood.</strong></p>
 <table>
 <thead>
 <tr>
+<th>Property</th>
+<th>random R²</th>
+<th>color_ood R²</th>
+<th>Naive (color_ood) R²</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>emission max</td>
+<td>0.73</td>
+<td>−7.18</td>
+<td>−6.80 (tautological)</td>
+</tr>
+<tr>
+<td>brightness</td>
+<td>0.48</td>
+<td>−1.27</td>
+<td>−0.87</td>
+</tr>
+<tr>
+<td>quantum yield</td>
+<td>0.39</td>
+<td>−1.54</td>
+<td>−1.77</td>
+</tr>
+<tr>
+<td>extinction coeff</td>
+<td>0.32</td>
+<td>−0.44</td>
+<td>−0.06</td>
+</tr>
+</tbody>
+</table>
+<h3 id="error-grows-with-distance-from-the-training-data">6.5 Error
+grows with distance from the training data</h3>
+<p>If models fail by extrapolating, their errors should grow with how
+far a test protein lies from the training set — and they do. On the
+identity &lt;30% split, the Spearman correlation between a test
+protein’s distance to its nearest training neighbor (in standardized
+composition space) and the RandomForest’s absolute error is
+<strong>ρ=0.46 (p=0.00037, n=56)</strong>. (On <em>un</em>standardized
+features the correlation flips sign because the single length feature
+dominates the distance; the standardized value is the meaningful one,
+and we report both in the release.) The practical consequence is
+encouraging: a model need not fail silently. A cheap nearest-neighbor
+distance is a usable confidence signal, and a design pipeline can
+abstain or down-weight predictions for candidates far from its training
+set rather than trusting a number the model is in no position to
+provide.</p>
+<h3 id="statistical-grounding">6.6 Statistical grounding</h3>
+<p>Every headline claim is backed by a bootstrap 95% confidence interval
+on MAE (Table 5, excerpt; full table in Appendix A). The two intervals
+that carry the paper do not overlap: on the random split the composition
+RandomForest (15.5 [12.5, 19.2]) is clearly below the naive floor (24.3
+[20.9, 28.8]); on the identity &lt;30% split it is clearly above it
+(47.7 [44.1, 50.9] vs 26.6 [24.6, 28.3]). The reversal — model better
+than the mean in-distribution, significantly worse than the mean
+out-of-distribution — is the quantitative heart of the benchmark.</p>
+<p><strong>Table 5. Bootstrap 95% CI on MAE (1000 resamples), selected
+cells.</strong></p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
 <th>Split</th>
-<th>Ridge</th>
-<th>RandomForest</th>
+<th>comp RandomForest</th>
+<th>esm2_650M RandomForest</th>
 <th>Naive</th>
-<th>n_tr/te</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>random</td>
-<td><strong>0.39 / 18.3</strong></td>
-<td><strong>0.48 / 15.7</strong></td>
-<td>0.00 / 24.3</td>
-<td>475/118</td>
+<td>15.5 [12.5, 19.2]</td>
+<td>17.8 [14.8, 21.4]</td>
+<td>24.3 [20.9, 28.8]</td>
 </tr>
 <tr>
-<td>color-OOD</td>
-<td>−1.10 / 25.9</td>
-<td>−0.97 / 26.0</td>
-<td>−0.87 / 26.1</td>
-<td>375/218</td>
+<td>color_ood</td>
+<td>26.3 [23.9, 28.5]</td>
+<td>25.2 [23.3, 27.1]</td>
+<td>26.1 [24.6, 27.8]</td>
 </tr>
 <tr>
 <td>identity &lt;50%</td>
-<td>−0.24 / 42.5</td>
-<td>−0.34 / 46.9</td>
-<td>−0.01 / 34.8</td>
-<td>486/107</td>
+<td>48.3 [43.4, 53.4]</td>
+<td>50.2 [45.6, 55.0]</td>
+<td>34.8 [29.1, 40.3]</td>
 </tr>
 <tr>
 <td>identity &lt;30%</td>
-<td>−6.22 / 20.6</td>
-<td>−34.97 / 52.8</td>
-<td>−7.81 / 26.6</td>
-<td>537/56</td>
+<td>47.7 [44.1, 50.9]</td>
+<td>68.2 [63.6, 72.8]</td>
+<td>26.6 [24.6, 28.3]</td>
+</tr>
+<tr>
+<td>family</td>
+<td>28.7 [24.7, 32.5]</td>
+<td>26.5 [23.2, 30.2]</td>
+<td>25.5 [21.8, 29.5]</td>
 </tr>
 </tbody>
 </table>
-<p><strong>The result.</strong> On the random split both representations
-beat the mean baseline, and ESM-2 lifts the linear model sharply (Ridge
-R² 0.06 → 0.39), confirming the language model encodes genuine
-brightness-relevant signal. Under shift that signal does not transfer:
-on the identity splits, <strong>both</strong> composition and ESM-2 fall
-to or below the Naive mean MAE (identity &lt;50%: ESM-2 RF 46.9 vs naive
-34.8; identity &lt;30%: ESM-2 RF 52.8 vs naive 26.6). The one apparent
-exception — ESM-2 Ridge at identity &lt;30% (MAE 20.6 &lt; naive 26.6) —
-has R²=−6.2 on only 56 proteins, so we do not treat it as a robust win.
-The central finding is therefore <strong>not an artifact of weak
-features</strong>: a 150M-parameter protein language model, despite
-stronger in-distribution performance, generalizes no better across
-sequence-identity shift. As in §5.1, we anchor the claim on
-MAE-versus-naive rather than on noisy large-magnitude negative R².</p>
-<p><strong>Do models know they are extrapolating?</strong> On the
-&lt;30% split, the Spearman correlation between a test protein’s
-distance to its nearest training neighbor (standardized features) and
-the RandomForest’s absolute error is <strong>+0.46 (p&lt;0.001,
-n=56)</strong>: error grows with distance from the training data. (On
-unstandardized features the sign flips because the sequence-length
-feature dominates the distance; the standardized value is the meaningful
-one, and we report both.)</p>
-<p><strong>Family/lineage split — not run, honestly.</strong> FPbase’s
-public protein API exposes no parent/lineage/ancestor field (keys: uuid,
-name, slug, seq, ipg_id, genbank, uniprot, pdb, agg, switch_type,
-states, transitions, doi), so a true taxonomic-family holdout could not
-be built from it. The sequence-identity holdout serves as the
-family-shift proxy; recovering explicit lineage is left to the full
-study.</p>
-<h2 id="discussion-and-limitations">6. Discussion and limitations</h2>
-<p><strong>What the study establishes.</strong> Fluorescent-protein
-brightness predictors that look useful on random splits do not transfer
-to sequence-dissimilar proteins: across a color-extrapolation split and
-two sequence-identity holdouts, both composition-based models and a
-150M-parameter protein language model fall to or below a mean-predictor
-baseline, while a distance-to-training signal tracks their errors. This
-is the regime that matters for design — proposing variants unlike
-anything measured — and it is where random-split numbers mislead. The
-finding mirrors, in the FP setting, the out-of-distribution degradation
-documented for antibodies, enzyme stability, and dark proteins, and
-gives quantitative teeth to the “ran out of distribution” caution raised
-by recent FP-design work.</p>
-<p><strong>Limitations.</strong> - <em>In silico only.</em> No wet-lab
-measurements; this is an evaluation study on public data. -
-<em>Representations.</em> Beyond composition features we tested
-mean-pooled <strong>ESM-2 (150M)</strong> embeddings on identical
-splits. They improve in-distribution accuracy markedly (Ridge R²
-0.06→0.39) yet collapse identically under identity shift, so the gap is
-not merely a weak-feature artifact. Still larger protein language models
-(ESM-2 650M/3B), structure-aware features, and task-specific fine-tuning
-remain to be tested and could in principle transfer better. - <em>Small
-shifted test sets.</em> The strictest identity holdout has 56 proteins,
-so individual R² values are noisy; conclusions are anchored on
-MAE-versus-naive, not R² magnitude. - <em>Brightness label
-heterogeneity.</em> Brightness aggregates quantum yield and extinction
-coefficient measured under varying conditions; label noise inflates
-difficulty, so absolute scores are a difficulty lower bound. - <em>No
-explicit lineage split.</em> The public API lacks lineage metadata;
-identity holdout is the family-shift proxy.</p>
-<p><strong>Why it matters.</strong> The contribution is not a better
-predictor but an honest measurement protocol: report the
-out-of-distribution number, with a naive floor and an
-identity-controlled split, because that is the number that governs
-whether a model can help design something new.</p>
-<h2 id="conclusion">7. Conclusion</h2>
-<p>We present the first out-of-distribution evaluation of
-machine-learning prediction of fluorescent-protein properties. On random
-splits, brightness is modestly predictable; under color-extrapolation
-and sequence-identity shift it is not — models match or underperform a
-mean predictor, and their errors scale with distance from the training
-data. We additionally show that a 150-million-parameter protein language
-model (ESM-2), though it clearly encodes brightness-relevant signal
-in-distribution, does not survive this shift either. We release the
-dataset, splits, aligner, embeddings pipeline, and baselines so that
-future FP property-prediction and design work reports the generalization
-number that actually matters; testing larger and fine-tuned models
-against these splits is the natural next step.</p>
+<h3
+id="fine-tuning-at-650m-and-3b-does-not-cross-the-identity-or-family-boundary">6.7
+Fine-tuning at 650M and 3B does not cross the identity or family
+boundary</h3>
+<p>Frozen features do not transfer under identity or family shift (§6.3;
+their only residual out-of-distribution signal is weak color retrieval,
+§6.8); the natural next question is whether <em>fine-tuning</em> the
+backbone recovers transfer, as FluorCode reports for a 650M LoRA model.
+We tested this at FluorCode’s scale and beyond. We LoRA-fine-tuned ESM-2
+at <strong>650M</strong> (<code>esm2_t33_650M_UR50D</code>) and
+<strong>3B</strong> (<code>esm2_t36_3B_UR50D</code>) parameters — LoRA
+rank 32 on the query/key/value/dense projections, a learned
+attention-pooling head (a soft query over residue embeddings, our
+annotation-free stand-in for FluorCode’s chromophore-aware pooling)
+feeding a two-layer regression head, standardized target, L1 loss, three
+seeds per split, batch size 16 at 650M and 4 at 3B, sequences truncated
+at 400 residues (~2% of the set). Each run trained a fixed 30-epoch
+budget and kept the checkpoint with the best validation MAE on an
+in-distribution 10% slice of training. The recipe was tuned against the
+random-split control at seed 42 and then frozen before any shifted split
+was scored; we required that control to reach an R² of at least 0.35,
+which both models clear (0.47 at 650M, 0.49 at 3B, with a population
+seed sd of 0.03 over the three seeds). We judge the outcome by three
+metrics — point prediction against the naive floor (Table 6), global
+rank (Spearman), and top-10 retrieval (the §6.8 metric, Table 6b) —
+because they do not always agree, and the disagreement is itself the
+finding.</p>
+<p>In distribution the fine-tune genuinely learns (random R²=0.47/0.49,
+MAE 15.2/14.8, per-seed-mean Spearman ≈0.63). Out of distribution it
+beats the naive <em>MAE</em> floor on only one split — color (17.2 at
+both scales vs 26.1) — and ties or loses on all three identity/family
+splits, exactly where a matched frozen 650M k-NN head also fails (Table
+6). In R² the fine-tune clears the per-split naive-R² floor only on
+color (−0.13 and −0.17 against −0.87) and sits below it elsewhere,
+catastrophically on identity &lt;30% (−14.8 and −11.0 against −7.81).
+That failure is confident wrong extrapolation, not hedging: the model
+predicts a mean brightness of ≈44 (650M) and ≈38 (3B) for a test family
+whose true mean is ≈10 — at or above its ≈35 training mean, calling the
+dimmest proteins in the set brighter than the average protein it trained
+on. We read the identity &lt;30% magnitude cautiously, because the 3B
+seed spread is wide (per-seed R² −4.2, −9.4, −19.5, one seed just above
+the floor); the sign, however, is consistent — fine-tuning never
+reliably clears that floor.</p>
+<p>No shift shows ranking skill that is consistent across metrics, which
+is the cleanest statement the data support (Table 6b). On
+<strong>color</strong>, the global rank is weakly but significantly
+positive (ensemble Spearman +0.24 [+0.12, +0.36] at 650M, +0.17 [+0.03,
++0.31] at 3B) — a faint monotonic brightness gradient — yet the model
+does <em>not</em> retrieve the brightest: top-10 precision is 1/10 and
+0/10, neither significant. On <strong>identity &lt;50%</strong> the two
+rank metrics openly disagree: the global Spearman is significantly
+<em>negative</em> (−0.28, −0.36) while top-10 retrieval is significantly
+<em>positive</em> (4/10, hypergeometric p≈0.006 at both scales) — the
+model recovers a bright subgroup while ordering the bulk backwards. On
+<strong>identity &lt;30%</strong> and <strong>family</strong>, neither
+metric is both significant and seed-stable (family’s top-10 hits are
+7/0/0 and 4/0/3 across the three seeds). We therefore claim no usable
+out-of-distribution ranking from fine-tuning: where a signal appears it
+is weak, metric-dependent, and often seed-fragile.</p>
+<p>The scale comparison is the point of the experiment. 650M matches
+FluorCode’s backbone exactly and 3B is roughly five times larger, yet
+the two behave almost identically across all three metrics and neither
+recovers identity- or family-level skill. In our setup, therefore,
+<strong>model scale is not the missing ingredient</strong> — more than
+the earlier small-scale experiment could establish. Two caveats bound
+the claim and motivate §7: our attention-pooling head is a generic
+learned query, whereas FluorCode biases pooling toward the chromophore
+residues — which it locates by alignment to avGFP (the conserved
+S65-Y66-G67 triad), not from external annotations — and we did not
+replicate their exact LoRA schedule or preprocessing. Whether that
+chromophore-aware head, rather than scale, closes the gap is tested
+directly in §6.10 — it does not. Extending the 650M run to five seeds
+leaves these conclusions unchanged — the color global rank stays
+positive (ρ +0.22) and the identity &lt;50% top-10 retrieval stays
+significant (4/10) — while the color point-R² is seed-noisy (−0.27 ±
+0.27 over five seeds), a reminder that rank, not a single R², is the
+reliable readout.</p>
+<p><strong>Table 6. Fine-tuned ESM-2 at 650M and 3B (3-seed mean)
+against a matched frozen 650M k-NN head and the naive floor, R² / MAE.
+The random row is the in-distribution control.</strong></p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Split</th>
+<th>FT 650M</th>
+<th>FT 3B</th>
+<th>Frozen 650M k-NN</th>
+<th>Naive</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>random (control)</td>
+<td>0.47 / 15.2</td>
+<td>0.49 / 14.8</td>
+<td>0.42 / 17.3</td>
+<td>−0.00 / 24.3</td>
+</tr>
+<tr>
+<td>color_ood</td>
+<td>−0.13 / 17.2</td>
+<td>−0.17 / 17.2</td>
+<td>−0.86 / 23.0</td>
+<td>−0.87 / 26.1</td>
+</tr>
+<tr>
+<td>identity &lt;50%</td>
+<td>−0.15 / 41.0</td>
+<td>−0.17 / 37.7</td>
+<td>−0.01 / 36.0</td>
+<td>−0.01 / 34.8</td>
+</tr>
+<tr>
+<td>identity &lt;30%</td>
+<td>−14.8 / 35.1</td>
+<td>−11.0 / 29.4</td>
+<td>−14.2 / 29.0</td>
+<td>−7.81 / 26.6</td>
+</tr>
+<tr>
+<td>family</td>
+<td>−0.29 / 28.6</td>
+<td>−0.19 / 28.4</td>
+<td>−0.05 / 28.3</td>
+<td>−0.05 / 25.5</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Table 6b. Fine-tuned rank metrics (3-seed ensemble): global
+Spearman ρ [95% bootstrap CI] and top-10 retrieval hits (hypergeometric
+p). The two columns disagree on identity &lt;50%.</strong></p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Split</th>
+<th>650M ρ [CI]</th>
+<th>650M top-10</th>
+<th>3B ρ [CI]</th>
+<th>3B top-10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>color_ood</td>
+<td>+0.24 [+0.12, +0.36]</td>
+<td>1/10 (p=0.38)</td>
+<td>+0.17 [+0.03, +0.31]</td>
+<td>0/10 (p=1.0)</td>
+</tr>
+<tr>
+<td>identity &lt;50%</td>
+<td>−0.28 [−0.48, −0.06]</td>
+<td>4/10 (p=0.006)</td>
+<td>−0.36 [−0.56, −0.15]</td>
+<td>4/10 (p=0.006)</td>
+</tr>
+<tr>
+<td>identity &lt;30%</td>
+<td>−0.21 [−0.47, +0.07]</td>
+<td>2/10 (p=0.58)</td>
+<td>−0.08 [−0.35, +0.21]</td>
+<td>2/10 (p=0.58)</td>
+</tr>
+<tr>
+<td>family</td>
+<td>−0.01 [−0.16, +0.15]</td>
+<td>3/10 (p=0.01, seed-unstable)</td>
+<td>+0.05 [−0.11, +0.20]</td>
+<td>2/10 (p=0.10)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ranking-partially-survives-where-point-prediction-fails">6.8
+Ranking partially survives where point prediction fails</h3>
+<p>A design campaign often needs only to <em>rank</em> candidates and
+synthesize the best few, not to predict each property exactly. We
+therefore ask a retrieval question: of the proteins a model predicts to
+be brightest in a held-out pool, how many are truly among the brightest?
+On the <strong>color split</strong>, a frozen-embedding model enriches
+for bright variants even though its R² is negative. The top-10
+predicted-brightest proteins (150M k-NN head) are brighter than the pool
+mean by +36.6 brightness units, with precision@10 = 0.40 against a
+random 0.046 — roughly nine-fold — and the enrichment is significant at
+the top of the list (hypergeometric p≈0.004 at K=5, p≈0.0004 at K=10,
+over 10 seeds). It is not a strong effect: it washes out by K=20 and the
+within-pool rank correlation is weak (Spearman 0.04–0.25 across heads
+and seeds). On the <strong>&lt;30% identity split</strong> there is no
+enrichment at all — precision@K sits at or below random. The honest
+reading is narrow but genuinely useful: under color extrapolation,
+embeddings retain enough signal to prioritize the top handful of
+candidates — the operation a design pipeline actually performs — even
+when they cannot predict brightness values; under the harder identity
+shift, not even ranking survives.</p>
+<p><strong>Table 7. Top-10 retrieval, frozen 150M embeddings (RF over 10
+seeds, k-NN deterministic).</strong></p>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Split</th>
+<th>Head</th>
+<th>precision@10</th>
+<th>top-10 mean − pool mean</th>
+<th>Spearman</th>
+<th>random P@10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>color_ood</td>
+<td>k-NN</td>
+<td>0.40</td>
+<td>+36.6</td>
+<td>0.25</td>
+<td>0.046</td>
+</tr>
+<tr>
+<td>color_ood</td>
+<td>RF</td>
+<td>0.36 ± 0.07</td>
+<td>+21.7 ± 6.9</td>
+<td>0.04 ± 0.02</td>
+<td>0.046</td>
+</tr>
+<tr>
+<td>identity &lt;30%</td>
+<td>k-NN</td>
+<td>0.20</td>
+<td>≈0</td>
+<td>−0.04</td>
+<td>0.179</td>
+</tr>
+</tbody>
+</table>
+<h3 id="leave-one-family-out-cross-validation">6.9 Leave-one-family-out
+cross-validation</h3>
+<p>The single family split of §6.2 is weak because FPbase is dominated
+by one lineage. As a more careful probe we clustered the 593 brightness
+proteins by pairwise identity (average linkage on 1−identity, cut at
+0.98) into four families of at least 15 proteins — covering 98% of the
+set — and ran leave-one-family-out cross-validation, holding each family
+out in turn (Table 8; per-fold numbers in Appendix A). An ESM-2 (150M)
+RandomForest edges the naive floor on the <em>macro</em> average over
+families (26.2 vs 27.8 MAE) but <em>loses</em> once that average is
+weighted by the number of test proteins (26.1 vs 24.1); the macro win is
+carried entirely by one 29-protein, near-constant family. We therefore
+claim no reliable cross-family edge: on the proteins that actually
+dominate the data, predicting the mean is as good or better. This
+directly reinforces the data-diversity bottleneck discussed in §7.</p>
+<p><strong>Table 8. Leave-one-family-out CV, brightness MAE (four
+families).</strong></p>
+<table>
+<thead>
+<tr>
+<th>Average</th>
+<th>Naive</th>
+<th>composition-RF</th>
+<th>esm2_150M-RF</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>macro (unweighted)</td>
+<td>27.8</td>
+<td>33.2</td>
+<td>26.2</td>
+</tr>
+<tr>
+<td>protein-weighted</td>
+<td>24.1</td>
+<td>33.8</td>
+<td>26.1</td>
+</tr>
+</tbody>
+</table>
+<h3 id="a-chromophore-aware-pooling-head-does-not-rescue-it-either">6.10
+A chromophore-aware pooling head does not rescue it either</h3>
+<p>Section 6.7 isolated the <em>adaptation method</em>, not scale, as
+the remaining difference from FluorCode, whose 650M LoRA is paired with
+a chromophore-aware pooling head. We therefore added its
+chromophore-position bias to our fine-tune. Following FluorCode, we
+locate each protein’s chromophore-forming triad without external
+annotations — the X-[YWFH]-G motif whose central aromatic lies nearest
+avGFP’s conserved S65-Y66-G67 — which places a triad in 545 of 593
+proteins (92%; every located triad matches the motif, and avGFP
+self-maps to positions 64-65-66). We then add FluorCode’s bias mechanism
+— a learned scalar (initialized to 3.0) on the attention-pooling logits
+at those three residues — to the same 650M LoRA pipeline, three seeds,
+under the same in-distribution control (random R²=0.48). We add only
+this bias, with FluorCode’s inference-time motif localization, not its
+full recipe (their rank-16 last-six-layer LoRA, multi-task Huber
+targets, gradient-boosting fusion, and training-time alignment-based
+localization), so this isolates the bias term’s effect in our pipeline
+rather than replicating theirs, and we verified the bias lands on the
+right residues: in every one of the 545 located proteins the three
+marked tokens decode back to the X-[YWFH]-G triad. One caveat is built
+into the data: the motif is locatable on 99% of the family-split test
+proteins and 87% of the color-split, but on only 60% and 25% of the
+identity &lt;50% and &lt;30% test sets, so on the strictest splits the
+bias is inactive for most proteins and no effect is expected there.</p>
+<p>The head produces no detectable effect on any split: like the generic
+head it clears the naive floor only on color (R² −0.17 against −0.87;
+MAE 17.6 against 26.1) and sits at or below it on every identity and
+family shift (Table 9). Read per seed on the three shared seeds, the
+chromophore-minus-generic change in R² is −0.04 on color, +0.08 on
+identity &lt;50%, and +0.16 on the family split. The color and identity
+deltas straddle zero across the three seeds, and the family mean, though
+positive, carries a paired <em>t</em> ≈ 1.6 (2 d.f., not significant)
+with a confidence interval spanning zero. The single-snapshot rank
+differences in Table 9 — the color global rank (Spearman +0.24 to
++0.10), the identity &lt;50% top-10 (4/10 to 2/10), and the family
+split’s lower error (MAE 28.6 to 25.9, reaching but not beating the
+naive 25.5) with higher rank (ρ +0.15) — are small and track that same
+non-significant three-seed signal rather than a reproducible effect. A
+wrong-position control — the same bias magnitude at a deterministically
+non-chromophore residue — would test whether even the family movement is
+chromophore-specific; it was cut short by compute limits and is left for
+future work, but it does not bear on the conclusion, which rests on the
+<em>absence</em> of any floor-clearing gain. Taken with §6.7, the
+finding is that <strong>neither model scale (to 3B) nor a
+FluorCode-style chromophore-aware head recovers out-of-distribution
+brightness prediction in our setup.</strong></p>
+<p><strong>Table 9. Generic versus chromophore-aware pooling head (ESM-2
+650M LoRA, 3 seeds): R² / MAE against the naive floor, ensemble Spearman
+ρ, and top-10 retrieval. Asterisk marks hypergeometric p &lt;
+0.05.</strong></p>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Split</th>
+<th>Head</th>
+<th>R² (floor)</th>
+<th>MAE (naive)</th>
+<th>ρ</th>
+<th>top-10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>color_ood</td>
+<td>generic</td>
+<td>−0.13 (−0.87)</td>
+<td>17.2 (26.1)</td>
+<td>+0.24</td>
+<td>1/10</td>
+</tr>
+<tr>
+<td>color_ood</td>
+<td>chromophore</td>
+<td>−0.17 (−0.87)</td>
+<td>17.6 (26.1)</td>
+<td>+0.10</td>
+<td>1/10</td>
+</tr>
+<tr>
+<td>identity &lt;50%</td>
+<td>generic</td>
+<td>−0.15 (−0.01)</td>
+<td>41.0 (34.8)</td>
+<td>−0.28</td>
+<td>4/10*</td>
+</tr>
+<tr>
+<td>identity &lt;50%</td>
+<td>chromophore</td>
+<td>−0.07 (−0.01)</td>
+<td>40.1 (34.8)</td>
+<td>−0.13</td>
+<td>2/10</td>
+</tr>
+<tr>
+<td>family</td>
+<td>generic</td>
+<td>−0.29 (−0.05)</td>
+<td>28.6 (25.5)</td>
+<td>−0.01</td>
+<td>3/10*</td>
+</tr>
+<tr>
+<td>family</td>
+<td>chromophore</td>
+<td>−0.13 (−0.05)</td>
+<td>25.9 (25.5)</td>
+<td>+0.15</td>
+<td>3/10*</td>
+</tr>
+</tbody>
+</table>
+<p>The identity &lt;30% split is omitted from Table 9 because the
+chromophore is locatable on only 25% of its test proteins, leaving the
+bias inactive; both heads sit far below the floor there (R² ≈ −15).</p>
+<h3
+id="the-reported-robustness-is-not-an-artifact-of-the-evaluation-convention">6.11
+The reported robustness is not an artifact of the evaluation
+convention</h3>
+<p>FluorCode reports its robustness as a Pearson correlation under
+MMseqs2 ≥50%-identity group cross-validation — brightness <em>r</em> ≈
+0.90 from gradient boosting on its LoRA-ESM2 embeddings and <em>r</em> ≈
+0.96 from its end-to-end LoRA-plus-chromophore-head model, against
+<em>r</em> ≈ 0.91 and 0.96 on a random split. This is a different
+readout from ours in two ways — a linear correlation rather than
+variance-explained R², on an identity-clustered split constructed
+differently from our single &lt;50% holdout — so we ask whether the
+convention itself manufactures a high correlation from embeddings that
+carry no skill under our readout. It does not (Table 10): the convention
+is discriminative, collapsing models that do not genuinely transfer.
+FluorCode’s own alignment baseline (gradient boosting on an MSA one-hot
+encoding) collapses from random <em>r</em> = 0.78 to clustered
+<em>r</em> = 0.13. A frozen 650M under an approximation of that
+convention — representative ≥50%-identity clustering (non-transitive, so
+some &gt;50%-identical pairs straddle folds; 29 clusters here, against
+the 37 MMseqs2 reports at 50% identity), 20-fold group cross-validation,
+out-of-fold predictions pooled into one Pearson <em>r</em> — falls from
+<em>r</em> = 0.69 on a random split to <em>r</em> = 0.27 under
+clustering (pooling lifts it above the 0.08 within-fold mean, but
+nowhere near FluorCode’s 0.90). And our own LoRA fine-tune of the same
+650M backbone, which reaches a per-seed <em>r</em> = 0.72 in
+distribution, collapses to <em>r</em> = −0.04 on our identity &lt;50%
+holdout. Every model we can inspect — baseline, frozen, and our
+fine-tune — loses its correlation under identity-clustered evaluation;
+only FluorCode’s fine-tuned LoRA retains it. We therefore rule out three
+candidates for the gap — model scale, the chromophore bias in our
+pipeline, and the evaluation convention alone — none of which reproduces
+FluorCode’s robustness or explains its loss in our hands. What remains
+is untested: their full recipe (rank-16 last-six-layer LoRA, multi-task
+Huber targets, gradient-boosting or MLP fusion), the differently
+constructed clustering, their dataset and preprocessing — their
+alignment baseline already reaches <em>r</em> = 0.78 in distribution,
+above our fine-tune’s 0.72, so the data or targets differ before any
+shift — and an acknowledged soft leak (reuse of random-fold-0 LoRA
+embeddings at evaluation) whose effect FluorCode bounds to 1–2 nm for
+wavelength error and leaves unquantified for the brightness correlation.
+We also did not run our own fine-tune under their clustered
+cross-validation, only our &lt;50% holdout.</p>
+<p><strong>Table 10. Brightness Pearson r, in distribution versus
+identity-clustered out-of-distribution.</strong> FluorCode’s rows are
+its reported numbers under MMseqs2 ≥50%-identity clustering. Our frozen
+row is a single 20-fold run under representative ≥50%-identity
+clustering (pooled out-of-fold predictions); our fine-tuned row is the
+mean over five seeds on the &lt;50%-identity holdout. The
+out-of-distribution column is identity-clustered throughout but not an
+identical protocol across rows.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Model (brightness Pearson r)</th>
+<th>in-distribution (random)</th>
+<th>identity-clustered OOD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FluorCode FPredX baseline</td>
+<td>0.78</td>
+<td>0.13</td>
+</tr>
+<tr>
+<td>FluorCode LoRA + gradient boosting</td>
+<td>0.91</td>
+<td>0.90</td>
+</tr>
+<tr>
+<td>FluorCode LoRA + chromophore-head MLP</td>
+<td>0.96</td>
+<td>0.96</td>
+</tr>
+<tr>
+<td>our frozen ESM-2 650M</td>
+<td>0.69</td>
+<td>0.27</td>
+</tr>
+<tr>
+<td>our fine-tuned ESM-2 650M LoRA</td>
+<td>0.72</td>
+<td>−0.04</td>
+</tr>
+</tbody>
+</table>
 <hr />
-<h3 id="references">References</h3>
-<p><em>Preprint author lists and exact dates to be finalized against the
-source pages before submission.</em></p>
-<ol type="1">
-<li>Lambert, T. J. FPbase: a community-editable fluorescent protein
-database. <em>Nature Methods</em> 16, 277–278 (2019). Data:
-fpbase.org.</li>
-<li>Sarkisyan, K. S. et al. Local fitness landscape of the green
-fluorescent protein. <em>Nature</em> 533, 397–401 (2016).</li>
-<li>Lin, Z. et al. Evolutionary-scale prediction of atomic-level protein
-structure with a language model (ESM-2). <em>Science</em> 379, 1123–1130
-(2023).</li>
-<li>Notin, P. et al. ProteinGym: large-scale benchmarks for protein
-fitness prediction and design. <em>NeurIPS Datasets &amp;
-Benchmarks</em> (2023).</li>
-<li>Xu, M. et al. PEER: a comprehensive and multi-task benchmark for
-protein sequence understanding. arXiv:2206.02096 (2022).</li>
-<li>Predicting spectroscopic properties of fluorescent proteins with a
-variational autoencoder. <em>Biophysical Journal</em> (2021).</li>
-<li>BERT- and LLM-based avGFP brightness prediction and mutation design.
-arXiv:2407.20534 (2024).</li>
-<li>FluorCode: protein-language-model prediction of fluorescent-protein
-photophysical properties. GitHub: ignirico/FluorCode.</li>
-<li>Predicting and designing red fluorescent protein variants using
-sequence-to-function machine-learning models. bioRxiv 2025.12.05.690496
-(2025).</li>
-<li>CombinGym: a benchmark platform for machine-learning-assisted design
-of combinatorial protein variants. bioRxiv 2026.03.24.714074
-(2026).</li>
-<li>FPGuide: joint steering of protein generation across multiple target
-properties (documents an out-of-distribution failure in FP design).</li>
-<li>Antibody DomainBed: out-of-distribution generalization in
-therapeutic protein design. arXiv:2407.21028 (2024).</li>
-<li>Interpretable out-of-distribution diagnostics for enzyme stability
-prediction. <em>(enzyme-family concept-shift study.)</em></li>
-</ol>
-<h3 id="figures">Figures</h3>
+<h2 id="figures">Figures</h2>
 <figure>
 <img src="figures/fig1_mae_by_split.png"
-alt="Figure 1. MAE by split: models beat the naive baseline on random splits but match or fall below it under shift." />
-<figcaption aria-hidden="true">Figure 1. MAE by split: models beat the
-naive baseline on random splits but match or fall below it under
-shift.</figcaption>
+alt="Figure 1. Brightness MAE by split (lower is better). Tree ensembles on composition and on frozen ESM-2 embeddings beat the naive mean baseline on the random split, but match or fall below it under every distribution shift." />
+<figcaption aria-hidden="true">Figure 1. Brightness MAE by split (lower
+is better). Tree ensembles on composition and on frozen ESM-2 embeddings
+beat the naive mean baseline on the random split, but match or fall
+below it under every distribution shift.</figcaption>
 </figure>
 <figure>
 <img src="figures/fig2_r2_random_vs_ood.png"
-alt="Figure 2. RandomForest R2 per split: positive on random, negative (worse than mean) under every shift." />
-<figcaption aria-hidden="true">Figure 2. RandomForest R2 per split:
-positive on random, negative (worse than mean) under every
-shift.</figcaption>
+alt="Figure 2. RandomForest R2 by split. Positive (skillful) on random; negative (worse than the mean) under every shift." />
+<figcaption aria-hidden="true">Figure 2. RandomForest R2 by split.
+Positive (skillful) on random; negative (worse than the mean) under
+every shift.</figcaption>
 </figure>
 <figure>
 <img src="figures/fig3_brightness_by_color.png"
-alt="Figure 3. Brightness by color class: red proteins occupy a lower-brightness regime." />
-<figcaption aria-hidden="true">Figure 3. Brightness by color class: red
-proteins occupy a lower-brightness regime.</figcaption>
+alt="Figure 3. Brightness by color class. Red proteins occupy a lower-brightness regime than green, which is why color extrapolation fails." />
+<figcaption aria-hidden="true">Figure 3. Brightness by color class. Red
+proteins occupy a lower-brightness regime than green, which is why color
+extrapolation fails.</figcaption>
 </figure>
+<hr />
+<h2 id="discussion">7. Discussion</h2>
+<p><strong>What the benchmark establishes.</strong> Fluorescent-protein
+property predictors that look useful on random splits do not transfer to
+sequence-dissimilar proteins. Across a color-extrapolation split, two
+sequence-identity holdouts, and a family-cluster holdout,
+<strong>out-of-distribution R² collapses from ≈0.47 to
+marginal-or-negative for every model</strong> (at best 0.13, and
+negative on the color and strict-identity splits) — no model usefully
+predicts which unseen protein is brighter — and the strongest
+in-distribution learners, the tree ensembles, fall well below a
+mean-predictor baseline in absolute error, while their errors track
+distance from the training data. Simpler heads (k-NN, a small MLP) can
+undercut the naive MAE by regressing toward the shifted test mean, but
+this is calibration, not transferable skill, and it does not restore any
+ability to rank novel proteins except, weakly, under color shift (§6.8).
+This is the regime that matters for design, because the entire point of
+a predictive model in an FP campaign is to say something about proteins
+that are not already in hand.</p>
+<p><strong>Frozen versus fine-tuned, and the open question.</strong> The
+most important qualification concerns fine-tuning. Concurrent work
+(FluorCode [16]) reports that a 650M LoRA fine-tune with a
+chromophore-aware pooling head recovers robustness under identity
+clustering. We tested fine-tuning directly and at scale (§6.7): a LoRA
+fine-tune at 650M — FluorCode’s exact backbone — and at 3B, each with a
+validated in-distribution control (random-split R²≈0.47–0.49), still
+cleared the naive floor only on the color split and produced no
+out-of-distribution ranking skill that was consistent across metrics
+(global rank and top-10 retrieval disagree on the identity &lt;50%
+split; §6.7). The two scales behaved almost identically, which lets us
+say something the earlier small-scale experiment could not:
+out-of-distribution robustness on this task is <strong>not</strong>
+bought simply by adding parameters. That sharpens, rather than settles,
+the question. We then added the chromophore-aware head itself (§6.10): a
+learned bias on the chromophore triad, located without external
+annotations, in the same 650M LoRA. It too clears the floor only on
+color, as the generic head does, with no detectable effect on any split
+once seed variation is accounted for, so the specialized bias, the most
+natural remaining explanation, does not account for the gap. What then
+does? FluorCode’s robust figures (brightness <em>r</em> ≈ 0.90 from
+gradient boosting on its LoRA embeddings, <em>r</em> ≈ 0.96 from its
+chromophore-head model) are Pearson <em>correlations</em> under
+≥50%-identity clustering, and we show (§6.11) that this convention is
+discriminative rather than inflationary: FluorCode’s own baseline
+collapses under it (<em>r</em> 0.78 → 0.13), a frozen 650M collapses
+(0.69 → 0.27), and our own LoRA fine-tune of the same backbone collapses
+on our identity holdout (0.72 → −0.04) — only FluorCode’s fine-tuned
+LoRA stays high. What remains unexplained is their full pipeline — the
+exact low-rank schedule, multi-task targets, dataset, clustering
+construction, and gradient-boosting or MLP fusion we did not replicate —
+together with a soft leak that FluorCode acknowledges and bounds (to 1–2
+nm) for wavelength error, leaving its effect on the brightness
+correlation unquantified. Our experiments rule out the three candidates
+most within reach — scale, the chromophore bias term, and the evaluation
+convention alone — but do not isolate which of the rest is responsible.
+What the benchmark contributes is the apparatus to adjudicate this —
+frozen and fine-tuned numbers at matched scale, multiple shifts, a mean
+floor, and a rank metric — rather than a settled answer. A benchmark
+that reported only one adaptation regime, or only one shift, would hide
+exactly this tension.</p>
+<p><strong>The dataset-imbalance problem.</strong> Our family split is
+weaker than we would like, and candidly so: single-linkage clustering of
+FPbase at 40% identity yields only 14 clusters, one of which contains
+323 of 593 proteins. The field’s data are dominated by one lineage,
+which means a clean “leave-one-family-out” protocol is intrinsically
+hard to construct. Our dedicated leave-one-family-out cross-validation
+(§6.9) bears this out: averaged over held-out families the best model
+nominally edges the mean, but once weighted by the number of proteins it
+loses, because two families hold most of the data and are near-constant
+in brightness. This is itself a finding about the state of FP data:
+there are not enough independent, brightness-diverse families to support
+confident cross-family claims, and progress on FP generalization is
+partly bottlenecked on data diversity, not only on models. Two checks
+make the bottleneck concrete. First, a threshold-varied whole-cluster
+family holdout is degenerate at every cutoff from 0.30 to 0.60: one
+lineage cluster holds 48–90% of the proteins and always falls into a
+single group-fold (test folds of 282–537 of 593); our main split (§6.2)
+instead uses a single group partition (413 train / 180 test proteins)
+that keeps the dominant lineage in training, rather than a threshold
+sweep. Within those degenerate folds a frozen 650M RandomForest reaches
+no useful skill (pooled R² −0.23 to −0.39): it edges the equally
+depressed floor only at the loosest, most degenerate 0.30 cutoff and
+sits below the near-zero floor at 0.40–0.60. Second, a learning curve on
+the main family split, averaged over ten forest seeds, is flat and sits
+essentially at the naive floor — R² stays in 0.02–0.07 (against the
+−0.05 floor) and mean absolute error near 24.9 (against the naive 25.5)
+across training sizes from 103 to 413 proteins, far below the
+in-distribution 0.47 and with no clear trend. This frozen-650M family
+result is forest-seed-sensitive: the single seed behind Table 3 (MAE
+26.5) is an unfavorable outlier just above the naive floor, whereas the
+ten-seed mean (24.9) sits just below it. Within the diversity this
+dataset offers, more labels of the same lineage-dominated kind do not
+lift the model toward in-distribution skill; the missing ingredient is
+<em>independent, brightness-diverse families</em>, not sheer
+quantity.</p>
+<hr />
+<h2 id="limitations">8. Limitations</h2>
+<p>We are explicit about what this benchmark does and does not show.</p>
+<ul>
+<li><strong>Scale.</strong> 833 proteins (593 with brightness) is small
+by machine-learning standards. The identity &lt;30% test set has only 56
+proteins, which is why we rely on MAE-versus-naive and its bootstrap
+interval rather than on R² magnitude.</li>
+<li><strong>One dominant lineage.</strong> FPbase’s lineage imbalance
+limits the family split (§7); stronger family-held-out evaluation awaits
+either more diverse data or explicit phylogenetic lineage labels, which
+the public API does not currently expose.</li>
+<li><strong>Adaptation method not exhausted.</strong> We test two heads
+— a generic learned attention-pooling query (§6.7) and a FluorCode-style
+chromophore-aware bias (§6.10) — and neither recovers
+out-of-distribution skill. What remains untested is structure-aware
+pooling (feeding predicted 3D structure or a structure-token backbone),
+a faithful replication of FluorCode’s exact LoRA schedule and
+preprocessing, a wrong-position control to attribute the small
+family-split nudge in §6.10, and other backbones (we fine-tune ESM-2
+only); extending these was constrained by compute budget.</li>
+<li><strong>Aligner.</strong> Our identity matrix comes from a custom
+semi-global aligner rather than MMseqs2/CD-HIT; Appendix C documents its
+validation, but reproductions with standard tools are welcome and the
+release is structured to allow a drop-in replacement.</li>
+<li><strong>Properties.</strong> We treat emission, excitation,
+brightness, quantum yield, and extinction coefficient as independent
+regression targets; we do not model their physical coupling (brightness
+= extinction × quantum yield), which a structured multi-task model could
+exploit.</li>
+</ul>
+<hr />
+<h2 id="reproducibility-and-artifacts">9. Reproducibility and
+artifacts</h2>
+<p>The benchmark is released as a usable ecosystem, not only a
+paper:</p>
+<ul>
+<li><strong>Dataset (Kaggle):</strong> the 833-protein table with a full
+datacard and CC-BY-SA attribution to FPbase, at
+<code>kaggle.com/datasets/shaikizaaz/fpbase-fluorescent-protein-properties</code>.</li>
+<li><strong>Reproducible notebook (Kaggle):</strong> a self-contained
+kernel recomputing the core random-versus-color result from the dataset,
+at
+<code>kaggle.com/code/shaikizaaz/fp-prediction-why-random-splits-lie-ood-demo</code>.</li>
+<li><strong>Code and data (GitHub):</strong> the dataset builder, the C
+aligner, the split constructors, the full experiment suite
+(<code>experiments_full.py</code>), the LoRA fine-tuning pipeline
+(<code>make_ft_bundle.py</code> to build the leakage-matched split
+bundle and <code>hf_ft.py</code> to fine-tune ESM-2 at 650M and 3B on
+GPU, saving per-protein predictions, Spearman, and the naive-R² floor),
+the chromophore-triad locator (<code>chromophore_index.py</code>) and
+the chromophore-aware head option in <code>hf_ft.py</code> (§6.10), the
+retrieval and leave-one-family-out evaluations
+(<code>eval_extra.py</code>), the control runs
+(<code>controls_123.py</code>), the family-threshold-sensitivity and
+learning-curve analyses (<code>improve_local.py</code>), the
+evaluation-convention replication (<code>fluorcode_protocol.py</code>,
+§6.11), the fine-tune ranking and per-seed statistics that back Tables
+9–10 (<code>ft_analysis.py</code>), cached ESM-2 embeddings (150M/650M),
+and the complete result records (<code>results_full.json</code>, one
+fine-tune result JSON per GPU job, <code>eval_extra.json</code>,
+<code>controls.json</code>).</li>
+<li><strong>Live demo (Hugging Face):</strong> an interactive page that
+predicts brightness for a pasted sequence and reports a nearest-neighbor
+distance as an out-of-distribution warning, operationalizing §6.5.</li>
+</ul>
+<p>Every number in this paper is reproducible from the released scripts
+and splits; the fine-tuning results (§6.7, §6.10) come from
+<code>make_ft_bundle.py</code>, <code>chromophore_index.py</code>, and
+<code>hf_ft.py</code>, the retrieval, leave-one-family-out, sensitivity,
+and evaluation-convention results (§6.8–6.9, §6.11, §7) from
+<code>eval_extra.py</code>, <code>controls_123.py</code>,
+<code>improve_local.py</code>, and <code>fluorcode_protocol.py</code>;
+and the ranking, per-seed delta, and Table 9–10 statistics (§6.7, §6.10,
+§6.11) from <code>ft_analysis.py</code>.</p>
+<hr />
+<h2 id="broader-impact">10. Broader impact</h2>
+<p>The intended effect of this work is methodological hygiene: to make
+it normal for fluorescent-protein property-prediction and design studies
+to report out-of-distribution performance against a mean baseline, so
+that claims of “machine-learning-accelerated FP design” are grounded in
+the number that governs real success. The risks are modest and familiar
+to benchmark work — an over-strict split could discourage useful models,
+and a leaderboard can be gamed — and we mitigate them by releasing
+multiple shift types rather than a single number and by pairing every
+result with an honesty floor. The dataset derives entirely from the
+public, community-curated FPbase under its attribution terms and
+contains no human-subject or otherwise sensitive data.</p>
+<hr />
+<h2 id="conclusion">11. Conclusion</h2>
+<p>We introduced FP-OOD, a cross-family generalization benchmark for
+machine-learning prediction of fluorescent-protein properties. Across
+five evaluation splits, six model families, and three representations,
+models that look strong on random splits (RandomForest R²≈0.47) see
+<strong>out-of-distribution R² collapse to marginal-or-negative values
+under color, sequence-identity, and family shift</strong> — at best
+0.13, and negative on the color and strict-identity splits, so none
+usefully predicts which unseen protein is brighter — and the strongest
+in-distribution learners, the tree ensembles, are driven to roughly
+twice the naive mean absolute error on the strictest identity holdout.
+Frozen ESM-2 embeddings, at both 150M and 650M parameters, improve
+in-distribution accuracy but confer no out-of-distribution robustness
+over amino-acid composition; and LoRA fine-tuning ESM-2 at both 650M and
+3B does not close the gap either — both clear the naive floor only under
+color shift — so the robustness FluorCode reports for a 650M fine-tune
+cannot be attributed to model scale; nor does adding its
+chromophore-position bias to our pooling recover generalization. Its
+robust figures are Pearson correlations under identity-clustered
+cross-validation; that convention is discriminative — a frozen model and
+FluorCode’s own baseline both collapse under it (frozen r 0.69→0.27),
+and our own fine-tune collapses on our identity holdout (0.72→−0.04) —
+so the gap is not explained by scale, by the chromophore bias in our
+pipeline, or by the metric and clustering alone, and its source in
+FluorCode’s full pipeline and acknowledged leak is untested. Ranking
+partially survives point-prediction failure, but only under color shift.
+Finally, model error grows with distance from the training data, so a
+simple distance signal can flag extrapolation. We release the dataset,
+splits, aligner, embedding and fine-tuning pipelines, baselines, and a
+leaderboard, so that the field can report the out-of-distribution number
+that actually matters, and so that the next generation of FP-design
+models can be measured where they will be used.</p>
+<hr />
+<h2 id="appendix-a-full-results-tables">Appendix A — Full results
+tables</h2>
+<p>All cells are R² / MAE. Brightness unless noted. “Naive” is the
+mean-predictor floor.</p>
+<h3 id="a.1-brightness-composition-features">A.1 Brightness, composition
+features</h3>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th>Split</th>
+<th>n_tr/te</th>
+<th>Ridge</th>
+<th>RF</th>
+<th>KNN</th>
+<th>HGB</th>
+<th>MLP</th>
+<th>Naive</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>random (5-seed mean±sd)</td>
+<td>475/118</td>
+<td>0.22±0.04 / 21.1</td>
+<td>0.47±0.06 / 16.1</td>
+<td>0.46±0.11 / 15.8</td>
+<td>0.47±0.04 / 16.1</td>
+<td>0.27±0.14 / 20.1</td>
+<td>−0.00 / 24.8</td>
+</tr>
+<tr>
+<td>color_ood</td>
+<td>375/218</td>
+<td>−1.60 / 28.2</td>
+<td>−1.27 / 26.3</td>
+<td>−0.38 / 19.6</td>
+<td>−1.35 / 24.7</td>
+<td>−2.03 / 29.0</td>
+<td>−0.87 / 26.1</td>
+</tr>
+<tr>
+<td>identity &lt;50%</td>
+<td>486/107</td>
+<td>−0.26 / 40.8</td>
+<td>−0.55 / 48.3</td>
+<td>0.12 / 33.2</td>
+<td>−0.07 / 37.4</td>
+<td>−1.11 / 57.9</td>
+<td>−0.01 / 34.8</td>
+</tr>
+<tr>
+<td>identity &lt;30%</td>
+<td>537/56</td>
+<td>−17.3 / 30.1</td>
+<td>−27.5 / 47.7</td>
+<td>−6.49 / 21.1</td>
+<td>−18.9 / 36.1</td>
+<td>−32.9 / 49.3</td>
+<td>−7.81 / 26.6</td>
+</tr>
+<tr>
+<td>family</td>
+<td>413/180</td>
+<td>−0.03 / 26.2</td>
+<td>−0.15 / 28.7</td>
+<td>−0.09 / 30.0</td>
+<td>−0.13 / 25.9</td>
+<td>0.01 / 25.6</td>
+<td>−0.05 / 25.5</td>
+</tr>
+</tbody>
+</table>
+<h3 id="a.2-brightness-esm2_150m">A.2 Brightness, esm2_150M</h3>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th>Split</th>
+<th>n_tr/te</th>
+<th>Ridge</th>
+<th>RF</th>
+<th>KNN</th>
+<th>HGB</th>
+<th>MLP</th>
+<th>Naive</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>color_ood</td>
+<td>375/218</td>
+<td>−8.86 / 47.7</td>
+<td>−0.96 / 26.0</td>
+<td>−0.52 / 20.7</td>
+<td>−1.22 / 26.9</td>
+<td>−0.30 / 18.4</td>
+<td>−0.87 / 26.1</td>
+</tr>
+<tr>
+<td>identity &lt;50%</td>
+<td>486/107</td>
+<td>−15.9 / 143.7</td>
+<td>−0.34 / 46.9</td>
+<td>0.13 / 33.3</td>
+<td>−0.16 / 42.5</td>
+<td>−0.71 / 53.4</td>
+<td>−0.01 / 34.8</td>
+</tr>
+<tr>
+<td>identity &lt;30%</td>
+<td>537/56</td>
+<td>−541 / 171.7</td>
+<td>−35.1 / 52.9</td>
+<td>−4.87 / 21.5</td>
+<td>−30.9 / 47.0</td>
+<td>−5.61 / 16.5</td>
+<td>−7.81 / 26.6</td>
+</tr>
+<tr>
+<td>family</td>
+<td>413/180</td>
+<td>−0.55 / 32.3</td>
+<td>0.06 / 25.2</td>
+<td>−0.05 / 25.5</td>
+<td>−0.01 / 25.9</td>
+<td>−0.04 / 27.2</td>
+<td>−0.05 / 25.5</td>
+</tr>
+<tr>
+<td>random (5-seed mean±sd)</td>
+<td>475/118</td>
+<td>−0.22±0.74 / 20.5</td>
+<td>0.43±0.08 / 17.1</td>
+<td>0.42±0.07 / 16.8</td>
+<td>0.43±0.10 / 16.6</td>
+<td>0.38±0.09 / 18.3</td>
+<td>−0.00 / 24.8</td>
+</tr>
+</tbody>
+</table>
+<h3 id="a.3-brightness-esm2_650m">A.3 Brightness, esm2_650M</h3>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th>Split</th>
+<th>n_tr/te</th>
+<th>Ridge</th>
+<th>RF</th>
+<th>KNN</th>
+<th>HGB</th>
+<th>MLP</th>
+<th>Naive</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>color_ood</td>
+<td>375/218</td>
+<td>−21.4 / 71.2</td>
+<td>−0.88 / 25.2</td>
+<td>−0.86 / 23.0</td>
+<td>−0.72 / 22.8</td>
+<td>−0.63 / 21.5</td>
+<td>−0.87 / 26.1</td>
+</tr>
+<tr>
+<td>identity &lt;50%</td>
+<td>486/107</td>
+<td>−74.7 / 300.0</td>
+<td>−0.53 / 50.2</td>
+<td>−0.01 / 36.0</td>
+<td>−0.39 / 47.2</td>
+<td>−0.28 / 42.3</td>
+<td>−0.01 / 34.8</td>
+</tr>
+<tr>
+<td>identity &lt;30%</td>
+<td>537/56</td>
+<td>−2843 / 465.0</td>
+<td>−57.3 / 68.2</td>
+<td>−14.2 / 29.0</td>
+<td>−62.2 / 70.6</td>
+<td>−8.75 / 24.1</td>
+<td>−7.81 / 26.6</td>
+</tr>
+<tr>
+<td>family</td>
+<td>413/180</td>
+<td>−1.70 / 48.3</td>
+<td>0.04 / 26.5</td>
+<td>−0.05 / 28.3</td>
+<td>0.07 / 23.6</td>
+<td>0.01 / 24.4</td>
+<td>−0.05 / 25.5</td>
+</tr>
+<tr>
+<td>random (5-seed mean±sd)</td>
+<td>475/118</td>
+<td>−0.04±0.10 / 22.4</td>
+<td>0.40±0.04 / 17.9</td>
+<td>0.42±0.05 / 17.3</td>
+<td>0.47±0.08 / 16.4</td>
+<td>0.40±0.11 / 17.6</td>
+<td>−0.00 / 24.8</td>
+</tr>
+</tbody>
+</table>
+<p>The Ridge rows for esm2_150M and esm2_650M illustrate the
+mis-specification of unregularized linear models on high-dimensional
+embeddings under shift (§5); they are excluded from the main-text
+representation comparison.</p>
+<h3 id="a.4-multi-property-sweep-random-seed-42-color_ood-r²-mae">A.4
+Multi-property sweep (random seed 42 → color_ood), R² / MAE</h3>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Property</th>
+<th>rep</th>
+<th>Ridge</th>
+<th>RF</th>
+<th>Naive</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>em_max</td>
+<td>composition</td>
+<td>0.56 / 32.1 → −7.79 / 123</td>
+<td>0.73 / 20 → −7.18 / 120</td>
+<td>−0.00 / 52.4 → −6.80 / 120</td>
+</tr>
+<tr>
+<td>em_max</td>
+<td>esm2_150M</td>
+<td>0.75 / 21.9 → −6.87 / 110</td>
+<td>0.75 / 21.5 → −6.98 / 119</td>
+<td>(same as above)</td>
+</tr>
+<tr>
+<td>qy</td>
+<td>composition</td>
+<td>0.10 / 0.19 → −1.55 / 0.29</td>
+<td>0.39 / 0.14 → −1.54 / 0.31</td>
+<td>−0.01 / 0.21 → −1.77 / 0.33</td>
+</tr>
+<tr>
+<td>qy</td>
+<td>esm2_150M</td>
+<td>−0.61 / 0.21 → −5.43 / 0.42</td>
+<td>0.34 / 0.16 → −1.54 / 0.31</td>
+<td>(same)</td>
+</tr>
+<tr>
+<td>ext_coeff</td>
+<td>composition</td>
+<td>0.22 / 2.6e4 → −1.12 / 3.8e4</td>
+<td>0.32 / 2.2e4 → −0.44 / 3.2e4</td>
+<td>−0.02 / 2.9e4 → −0.06 / 2.8e4</td>
+</tr>
+<tr>
+<td>ext_coeff</td>
+<td>esm2_150M</td>
+<td>−0.41 / 2.9e4 → −3.69 / 6.1e4</td>
+<td>0.43 / 2.1e4 → −0.09 / 2.9e4</td>
+<td>(same)</td>
+</tr>
+<tr>
+<td>brightness</td>
+<td>composition</td>
+<td>0.22 / 20.6 → −1.60 / 28.2</td>
+<td>0.48 / 15.5 → −1.27 / 26.3</td>
+<td>−0.00 / 24.3 → −0.87 / 26.1</td>
+</tr>
+<tr>
+<td>brightness</td>
+<td>esm2_150M</td>
+<td>−1.47 / 21.7 → −8.86 / 47.7</td>
+<td>0.48 / 15.7 → −0.96 / 26</td>
+<td>(same)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="a.5-full-bootstrap-95-ci-on-mae">A.5 Full bootstrap 95% CI on
+MAE</h3>
+<p>See Table 5 (main text) for the five splits × {comp-RF, esm2_650M-RF,
+Naive}; the complete set, including esm2_650M-Ridge, is in
+<code>results_full.json</code> under <code>bootstrap_mae_ci</code>.</p>
+<hr />
+<h2 id="appendix-b-datasheet-for-the-fp-ood-dataset">Appendix B —
+Datasheet for the FP-OOD dataset</h2>
+<p><em>Motivation.</em> Created to enable out-of-distribution evaluation
+of fluorescent-protein property prediction. No comparable held-out-split
+FP dataset existed at creation.</p>
+<p><em>Composition.</em> 833 unique fluorescent proteins. Fields: name,
+amino-acid sequence, excitation max (nm), emission max (nm), quantum
+yield, extinction coefficient, brightness. Label availability:
+emission/excitation 833, quantum yield 686, extinction 602, brightness
+593. Color classes (by emission): 83 blue, 493 green, 257 red.</p>
+<p><em>Collection.</em> Queried from the FPbase REST API
+(<code>/api/proteins/</code>). First spectral state per protein;
+duplicate sequences removed; entries without a valid sequence or numeric
+emission dropped. Brightness computed as extinction × quantum-yield /
+1000 where not directly provided.</p>
+<p><em>Preprocessing.</em> No sequence truncation or alignment.
+Integrity verified: unique names and sequences, valid amino-acid
+alphabets, emission &gt; excitation for all entries.</p>
+<p><em>Known outliers (real, retained).</em> One emission maximum at
+1000 nm, one extinction coefficient of 45, sequence lengths 30–737
+(median 236). These are faithful to FPbase and retained.</p>
+<p><em>Distribution and licensing.</em> Derived from FPbase under its
+attribution terms; released CC-BY-SA with attribution to FPbase
+(Lambert, 2019) [6]. No sensitive or human-subject data.</p>
+<p><em>Uses.</em> Intended for property-prediction benchmarking under
+distribution shift. Not intended as an exhaustive census of fluorescent
+proteins.</p>
+<hr />
+<h2 id="appendix-c-sequence-identity-aligner">Appendix C —
+Sequence-identity aligner</h2>
+<p>We implemented a semi-global pairwise aligner in C
+(<code>nwid.c</code>) computing percent identity as identical aligned
+positions over the length of the shorter sequence. The full 593×593
+matrix is released (<code>identity_matrix.npy</code>). Validation:
+self-identity is 1.0 for all proteins; known near-duplicate FP variants
+(single-mutation pairs) score &gt;0.99; unrelated lineages (GFP vs DsRed
+derivatives) score in the expected 0.2–0.4 band, consistent with their
+known divergence. The matrix is the sole input to the identity holdouts
+and the family clustering, so any replacement aligner (MMseqs2, CD-HIT)
+can be dropped in by regenerating this one file.</p>
+<hr />
+<h2 id="references">References</h2>
+<p>[1] Chalfie M, Tu Y, Euskirchen G, Ward WW, Prasher DC. Green
+fluorescent protein as a marker for gene expression. <em>Science</em>
+263:802–805 (1994). doi:10.1126/science.8303295. [2] Tsien RY. The green
+fluorescent protein. <em>Annu Rev Biochem</em> 67:509–544 (1998).
+doi:10.1146/annurev.biochem.67.1.509. [3] Shaner NC, Campbell RE,
+Steinbach PA, Giepmans BNG, Palmer AE, Tsien RY. Improved monomeric red,
+orange and yellow fluorescent proteins derived from <em>Discosoma</em>
+sp. red fluorescent protein. <em>Nat Biotechnol</em> 22:1567–1572
+(2004). doi:10.1038/nbt1037. [4] Rodriguez EA, Campbell RE, Lin JY, Lin
+MZ, Miyawaki A, Palmer AE, Shu X, Zhang J, Tsien RY. The Growing and
+Glowing Toolbox of Fluorescent and Photoactive Proteins. <em>Trends
+Biochem Sci</em> 42(2):111–129 (2017). doi:10.1016/j.tibs.2016.09.010.
+[5] Sarkisyan KS et al. Local fitness landscape of the green fluorescent
+protein. <em>Nature</em> 533:397–401 (2016). doi:10.1038/nature17995.
+[6] Lambert TJ. FPbase: a community-editable fluorescent protein
+database. <em>Nat Methods</em> 16:277–278 (2019).
+doi:10.1038/s41592-019-0352-8. [7] Koh PW et al. WILDS: A Benchmark of
+in-the-Wild Distribution Shifts. <em>ICML</em> 2021, PMLR 139:5637–5664.
+[8] Gulrajani I, Lopez-Paz D. In Search of Lost Domain Generalization.
+<em>ICLR</em> 2021. arXiv:2007.01434. [9] Rao R, Bhattacharya N, Thomas
+N, Duan Y, Chen X, Canny J, Abbeel P, Song YS. Evaluating Protein
+Transfer Learning with TAPE. <em>NeurIPS</em> 2019. arXiv:1906.08230.
+[10] Dallago C, Mou J, Johnston KE, Yang KK et al. FLIP: Benchmark tasks
+in fitness landscape inference for proteins. <em>NeurIPS Datasets &amp;
+Benchmarks</em> 2021. Preprint: bioRxiv 2021.11.09.467890. [11] Didi K,
+Alamdari S, Lu AX, Wittmann B, Johnston KE, Amini AP, Madani AK, Dallago
+C, Yang KK. FLIP2: Expanding Protein Fitness Landscape Benchmarks for
+Real-World Machine Learning Applications. <em>ICML</em> 2026. [12] Notin
+P et al. ProteinGym: Large-Scale Benchmarks for Protein Fitness
+Prediction and Design. <em>NeurIPS Datasets &amp; Benchmarks</em> 2023.
+Preprint: bioRxiv 2023.12.07.570727. [13] Xu M, Zhang Z, Lu J, Zhu Z,
+Zhang Y, Ma C, Liu R, Tang J. PEER: A Comprehensive and Multi-Task
+Benchmark for Protein Sequence Understanding. <em>NeurIPS Datasets &amp;
+Benchmarks</em> 2022. arXiv:2206.02096. [14] Babjac A, Hoarfrost A.
+GRIMM: Genetic stRatification for Inference in Molecular Modeling.
+arXiv:2602.16504 (2026). [15] Lin Z et al. Evolutionary-scale prediction
+of atomic-level protein structure with a language model (ESM-2).
+<em>Science</em> 379:1123–1130 (2023). doi:10.1126/science.ade2574. [16]
+Sou RCK, Ziajowska A. FluorCode: Predicting Fluorescent Protein
+Photophysical Properties with LoRA-Fine-Tuned Protein Language Models.
+<em>ICML 2026 Workshop on AI for Science</em>. Repo:
+github.com/ignirico/FluorCode. [17] Guo X, Che W. BERT and LLMs-Based
+avGFP Brightness Prediction and Mutation Design. arXiv:2407.20534
+(2024). [18] Kroll A, Lercher MJ. DLKcat cannot predict meaningful kcat
+values for mutants and unfamiliar enzymes. <em>Biology Methods and
+Protocols</em> 9(1):bpae061 (2024). doi:10.1093/biomethods/bpae061. [19]
+Ito M, Brown CN, Koutra D, Tessier P, Wiens J. Understanding Antibody
+OOD Generalization: The Role of Mutational Coverage and Inductive Bias.
+ICBINB workshop, <em>NeurIPS</em> 2026. [20] Ji R, Jung J, Cheng H, Xu
+EY, Wang A, Pardee K, Zhao Y. Predicting and Designing Red Fluorescent
+Protein Variants Using Sequence-to-Function Machine Learning Models.
+bioRxiv 2025.12.05.690496 (2025).</p>
+</body>
+</html>

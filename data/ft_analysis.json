@@ -1,0 +1,101 @@
+{
+  "table9_rank": {
+    "color_ood": {
+      "generic": {
+        "spearman": 0.242,
+        "top10": 1,
+        "top10_p": 0.381
+      },
+      "chromo": {
+        "spearman": 0.101,
+        "top10": 1,
+        "top10_p": 0.381
+      }
+    },
+    "identity_lt50": {
+      "generic": {
+        "spearman": -0.28,
+        "top10": 4,
+        "top10_p": 0.006
+      },
+      "chromo": {
+        "spearman": -0.13,
+        "top10": 2,
+        "top10_p": 0.235
+      }
+    },
+    "identity_lt30": {
+      "generic": {
+        "spearman": -0.206,
+        "top10": 2,
+        "top10_p": 0.576
+      },
+      "chromo": {
+        "spearman": -0.189,
+        "top10": 2,
+        "top10_p": 0.576
+      }
+    },
+    "family_cluster": {
+      "generic": {
+        "spearman": -0.009,
+        "top10": 3,
+        "top10_p": 0.012
+      },
+      "chromo": {
+        "spearman": 0.146,
+        "top10": 3,
+        "top10_p": 0.012
+      }
+    }
+  },
+  "per_seed_r2_delta": {
+    "color_ood": [
+      -0.222,
+      0.214,
+      -0.101
+    ],
+    "identity_lt50": [
+      0.176,
+      -0.121,
+      0.197
+    ],
+    "family_cluster": [
+      -0.01,
+      0.329,
+      0.147
+    ]
+  },
+  "per_seed_spearman_delta": {
+    "color_ood": [
+      -0.222,
+      0.004,
+      -0.032
+    ],
+    "identity_lt50": [
+      0.401,
+      -0.264,
+      0.324
+    ],
+    "family_cluster": [
+      -0.088,
+      0.108,
+      0.202
+    ]
+  },
+  "family_paired_t": {
+    "mean_delta": 0.155,
+    "t": 1.59,
+    "df": 2
+  },
+  "five_seed_note": {
+    "color_spearman_5seed": 0.223,
+    "identity_lt50_top10_5seed": 4,
+    "color_r2_mean": -0.27,
+    "color_r2_sd": 0.27
+  },
+  "table10_finetune_pearson": {
+    "random_per_seed_mean": 0.716,
+    "identity_lt50_per_seed_mean": -0.039
+  }
+}
