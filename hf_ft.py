@@ -37,6 +37,12 @@ SPL = b["splits"]
 def rand_split(seed):
     p = np.random.RandomState(seed).permutation(len(y)); nt = int(0.2 * len(y)); return p[nt:], p[:nt]
 
+HEAD = os.environ.get("FT_HEAD", "generic")  # generic | chromo | wrongpos (FluorCode-style chromophore bias)
+CHROM = b.get("chrom_pos")  # per-protein [i,j,k] triad (0-indexed residues) or None
+assert HEAD == "generic" or CHROM is not None, "FT_HEAD set but bundle lacks chrom_pos"
+def wrong_triad(tri, L):  # control: same bias magnitude at a deterministically non-chromophore position
+    c = min(tri[1] + 40, L - 2); return [c - 1, c, c + 1]
+
 tok = AutoTokenizer.from_pretrained(MODEL)
 
 class Net(nn.Module):
@@ -47,11 +53,13 @@ class Net(nn.Module):
         self.proj = nn.Linear(d, d)
         self.head = nn.Sequential(nn.Linear(d, 256), nn.GELU(), nn.Dropout(0.1), nn.Linear(256, 1))
         self.d = d
-    def forward(self, ids, mask):
+        if HEAD != "generic": self.chrom_bias = nn.Parameter(torch.tensor(3.0))  # FluorCode init
+    def forward(self, ids, mask, chrom=None):
         with torch.autocast(DEV, dtype=torch.bfloat16, enabled=DEV == "cuda"):
             h = self.enc(input_ids=ids, attention_mask=mask).last_hidden_state  # [B,L,D] bf16
         h = h.float()                                                           # fp32 pooling + head
         s = (self.proj(h) @ self.q) / self.d ** 0.5                            # [B,L]
+        if chrom is not None and HEAD != "generic": s = s + self.chrom_bias * chrom  # bias toward chromophore
         s = s.masked_fill(mask == 0, -1e4)
         w = s.softmax(-1).unsqueeze(-1)
         return self.head((w * h).sum(1)).squeeze(-1)                            # [B]
@@ -64,7 +72,18 @@ def batches(idx, bs, shuffle, seed=0):
 
 def encode(ix):
     t = tok(list(seqs[ix]), padding=True, truncation=True, max_length=MAXLEN, return_tensors="pt")
-    return t["input_ids"].to(DEV), t["attention_mask"].to(DEV)
+    ids, am = t["input_ids"], t["attention_mask"]
+    cm = torch.zeros_like(am, dtype=torch.float32)
+    if HEAD != "generic":
+        L = ids.shape[1]
+        for r, i in enumerate(ix):
+            tri = CHROM[int(i)]
+            if tri is None: continue  # cofactor FP / no motif: bias stays off, plain pooling
+            if HEAD == "wrongpos": tri = wrong_triad(tri, len(seqs[int(i)]))
+            for p in tri:
+                tp = p + 1  # ESM-2 prepends a CLS token, so residue p is token p+1
+                if 0 <= tp < L and am[r, tp] == 1: cm[r, tp] = 1.0
+    return ids.to(DEV), am.to(DEV), cm.to(DEV)
 
 def train_eval(tr, te, seed):
     torch.manual_seed(seed); np.random.seed(seed)
@@ -77,17 +96,19 @@ def train_eval(tr, te, seed):
                       target_modules=["query", "key", "value", "dense"], bias="none")
     base = get_peft_model(base, lora)
     net = Net(base).to(DEV)  # params stay fp32; bf16 only around the encoder
+    head_params = list(net.proj.parameters()) + list(net.head.parameters()) + [net.q]
+    if HEAD != "generic": head_params.append(net.chrom_bias)
     opt = torch.optim.AdamW([
         {"params": [p for n, p in net.named_parameters() if "enc" in n and p.requires_grad], "lr": 2e-4},
-        {"params": list(net.proj.parameters()) + list(net.head.parameters()) + [net.q], "lr": 1e-3},
+        {"params": head_params, "lr": 1e-3},
     ], weight_decay=0.01)
     bs = 16 if "3B" not in MODEL else 4
     best, best_state, ep = 1e9, None, 0
     for ep in range(EPOCHS):
         net.train()
         for bi in batches(tr2, bs, True, seed + ep):
-            ids, m = encode(bi); t = torch.tensor((y[bi] - mu) / sd, dtype=torch.float32, device=DEV)
-            loss = nn.functional.l1_loss(net(ids, m), t)
+            ids, m, cm = encode(bi); t = torch.tensor((y[bi] - mu) / sd, dtype=torch.float32, device=DEV)
+            loss = nn.functional.l1_loss(net(ids, m, cm), t)
             opt.zero_grad(); loss.backward(); opt.step()
         vm = evaluate(net, va, mu, sd)[1]
         if vm < best - 1e-4: best, best_state = vm, {k: v.detach().cpu().clone() for k, v in net.state_dict().items()}
@@ -101,8 +122,8 @@ def train_eval(tr, te, seed):
 def evaluate(net, ix, mu, sd):
     net.eval(); preds = []
     for bi in batches(ix, 16, False):
-        ids, m = encode(bi)
-        preds.append(net(ids, m).float().cpu().numpy())
+        ids, m, cm = encode(bi)
+        preds.append(net(ids, m, cm).float().cpu().numpy())
     p = np.concatenate(preds) * sd + mu
     return float(r2_score(y[ix], p)), float(mean_absolute_error(y[ix], p)), p
 
@@ -110,7 +131,7 @@ def spearman(a, b):  # rank-Pearson; brightness is continuous so ties are neglig
     ra, rb = np.argsort(np.argsort(a)), np.argsort(np.argsort(b))
     return float(np.corrcoef(ra, rb)[0, 1])
 
-res = {"model": MODEL, "results": {}}
+res = {"model": MODEL, "head": HEAD, "results": {}}
 t0 = time.time()
 for sp in SPLITS:
     res["results"][sp] = {}
