@@ -3,8 +3,12 @@
 ## 0. Before you start — the GPU requirement (read this first)
 The runs need an **A100** (best) or **L4** GPU. **Both require Colab Pro or Pro+.**
 - **Free Colab** only gives a **T4**, which has no bf16 — its numbers will *not* match the paper's existing tables, and it cannot run the 3B rows. Do **not** use a T4 for these runs.
-- If you have **Colab Pro/Pro+**: use **A100** (runs everything) or **L4** (runs everything except the 3B rows).
+- If you have **Colab Pro/Pro+**: use **A100**. It is **required for the 650M and 3B rows** — they OOM on a 22 GB L4 at the paper's batch size. An L4 only runs the 150M job and the ProtT5 embedding.
+- **If you picked A100 but it ran on L4:** the setting is only a preference for a *fresh* runtime. Do **Runtime → Disconnect and delete runtime**, confirm A100 in the settings, then **Run all** again. Watch cell 1's `GPU:` line — it should say `A100-SXM4-40GB`.
 - If you do **not** have Pro: tell me, and I'll trim the notebook to only the parts that are still meaningful on a T4, or we keep waiting on HF credits.
+
+## Optional — auto-sync results to GitHub
+Cell 4 asks for a **GitHub token** (password-style prompt). Paste a token with push access to `shaikn6/fp-ood-benchmark` (fine-grained: *Contents = Read/Write*; or classic: `repo`) and results push to the **`colab-results`** branch after every job — then I read them straight from GitHub. Press **Enter** to skip and rely on Drive + the final zip instead.
 
 ## 1. Open the notebook
 Click this link (or paste it into your browser):
