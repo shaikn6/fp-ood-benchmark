@@ -107,11 +107,17 @@ def train_eval(tr, te, seed):
                           target_modules=["query", "key", "value", "attention.output.dense"],
                           layers_to_transform=last6, layers_pattern="layer", bias="none")
         base = get_peft_model(base, lora)
-        adapted = sorted({int(m.group(1)) for n, _ in base.named_modules()
-                          if "lora_A" in n for m in [re.search(r"layer\.(\d+)\.", n)] if m})
-        assert adapted == last6, f"LoRA adapters on layers {adapted}, expected last 6 {last6}"
+        per_layer = {}
+        for n, _ in base.named_modules():
+            if not n.endswith("lora_A"):
+                continue
+            assert ".attention." in n, f"LoRA adapter outside attention: {n}"  # catch a stray FFN-dense match
+            li = int(re.search(r"layer\.(\d+)\.", n).group(1)); per_layer.setdefault(li, []).append(n)
+        assert sorted(per_layer) == last6, f"LoRA on layers {sorted(per_layer)}, expected last 6 {last6}"
+        assert all(len(v) == 4 for v in per_layer.values()), \
+            f"expected 4 attn adapters/layer (q,k,v,out), got { {k: len(v) for k, v in per_layer.items()} }"
         if not _LORA_LOGGED:
-            print(f"[lora] fluorcode schedule r16/a32 layers={adapted} targets=q,k,v,attn-out", flush=True)
+            print(f"[lora] fluorcode schedule r16/a32 layers={last6} (4 attn adapters each: q,k,v,attn-out)", flush=True)
             _LORA_LOGGED = True
     else:
         lora = LoraConfig(r=32, lora_alpha=64, lora_dropout=0.05,
@@ -162,7 +168,10 @@ if not commit:
         commit = ""
 env = {"gpu": (torch.cuda.get_device_name(0) if torch.cuda.is_available() else "cpu"),
        "torch": torch.__version__, "transformers": transformers.__version__,
-       "peft": peft.__version__, "commit": commit, "bf16": bool(torch.cuda.is_available())}
+       "peft": peft.__version__, "commit": commit,
+       "bf16": bool(torch.cuda.is_available() and torch.cuda.is_bf16_supported())}
+def save(r):  # atomic: a disconnect mid-write leaves the old file intact, so resume never loads a truncated JSON
+    json.dump(r, open(OUTF + ".tmp", "w")); os.replace(OUTF + ".tmp", OUTF)
 if os.path.exists(OUTF):  # resume: a disconnect-wiped Colab re-mounts prior results and continues
     res = json.load(open(OUTF)); res.setdefault("results", {})
     res["results"] = {sp: {int(k): v for k, v in d.items()} for sp, d in res["results"].items()}  # JSON made seed keys str
@@ -190,12 +199,12 @@ for sp in SPLITS:
                                      "test_idx": [int(v) for v in te]}
         print(f"[{sp} seed{seed}] R2={r2:.3f} MAE={mae:.2f} naive={naive:.2f} ({eps} ep)", flush=True)
         if torch.cuda.is_available(): torch.cuda.empty_cache()
-        json.dump(res, open(f"ft_{tag}.json", "w"))
+        save(res)
         if not SMOKE:
             upload_file(path_or_fileobj=f"ft_{tag}.json", path_in_repo=f"results/ft_{tag}.json",
                         repo_id=DS, repo_type="dataset")
 res["mins"] = round((time.time() - t0) / 60, 1)
-json.dump(res, open(f"ft_{tag}.json", "w"))
+save(res)
 if not SMOKE:
     upload_file(path_or_fileobj=f"ft_{tag}.json", path_in_repo=f"results/ft_{tag}.json", repo_id=DS, repo_type="dataset")
 print("\n=== SUMMARY (R2 vs naiveR2 / MAE vs naiveMAE / Spearman) ===", flush=True)
