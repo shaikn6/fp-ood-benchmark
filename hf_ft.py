@@ -15,7 +15,8 @@ results back to the dataset. Model size is argv[1] (default 650M).
 Usage on HF Jobs:
   hf jobs uv run --flavor a10g-large --secrets HF_TOKEN hf_ft.py facebook/esm2_t33_650M_UR50D
 """
-import os, sys, json, time, numpy as np, torch, torch.nn as nn
+import os, sys, json, time, re, subprocess, numpy as np, torch, torch.nn as nn
+import transformers, peft
 from huggingface_hub import hf_hub_download, upload_file
 from transformers import AutoTokenizer, AutoModel
 from peft import LoraConfig, get_peft_model
@@ -26,12 +27,16 @@ SEEDS = [int(s) for s in os.environ.get("FT_SEEDS", "42,43,44").split(",")]
 SPLITS = os.environ.get("FT_SPLITS", "identity_lt30,color_ood,identity_lt50,family_cluster,random").split(",")
 MAXLEN, EPOCHS = int(os.environ.get("FT_MAXLEN","400")), int(os.environ.get("FT_EPOCHS", "30"))
 SMOKE = os.environ.get("FT_SMOKE") == "1"  # skip result upload during local smoke test
+SCHED = os.environ.get("FT_LORA_SCHEDULE", "full")  # full = all layers r32/a64; fluorcode = last-6 r16/a32 (attn only)
+ENC_LR = float(os.environ.get("FT_ENC_LR", "2e-4"))  # LoRA learning rate (FluorCode schedule uses 5e-4)
 DEV = "cuda" if torch.cuda.is_available() else "cpu"
 DS = "9mark9/fp-ood-ft-data"
+_LORA_LOGGED = False
 tag = MODEL.split("/")[-1] + os.environ.get("FT_OUT_SUFFIX", "")
 print(f"[cfg] model={MODEL} device={DEV} bf16={torch.cuda.is_available()}", flush=True)
 
-b = json.load(open(hf_hub_download(DS, "ft_bundle.json", repo_type="dataset")))
+_LB = os.environ.get("FT_BUNDLE")  # local bundle path for Colab/offline runs (skips the private-dataset download)
+b = json.load(open(_LB)) if _LB else json.load(open(hf_hub_download(DS, "ft_bundle.json", repo_type="dataset")))
 seqs = np.array(b["seq"], dtype=object); y = np.array(b["brightness"], float)
 SPL = b["splits"]
 def rand_split(seed):
@@ -39,6 +44,8 @@ def rand_split(seed):
 
 HEAD = os.environ.get("FT_HEAD", "generic")  # generic | chromo | wrongpos (FluorCode-style chromophore bias)
 CHROM = b.get("chrom_pos")  # per-protein [i,j,k] triad (0-indexed residues) or None
+if CHROM is None and os.path.exists("data/chrom_pos.json"):
+    CHROM = json.load(open("data/chrom_pos.json"))  # offline: committed triad file, aligned to the bundle order
 assert HEAD == "generic" or CHROM is not None, "FT_HEAD set but bundle lacks chrom_pos"
 def wrong_triad(tri, L):  # control: same bias magnitude at a deterministically non-chromophore position
     c = min(tri[1] + 40, L - 2); return [c - 1, c, c + 1]
@@ -91,15 +98,30 @@ def train_eval(tr, te, seed):
     perm = np.random.RandomState(seed).permutation(tr); nv = max(8, int(0.1 * len(tr)))
     va, tr2 = perm[:nv], perm[nv:]
     mu, sd = y[tr2].mean(), y[tr2].std() + 1e-8
+    global _LORA_LOGGED
     base = AutoModel.from_pretrained(MODEL)
-    lora = LoraConfig(r=32, lora_alpha=64, lora_dropout=0.05,
-                      target_modules=["query", "key", "value", "dense"], bias="none")
-    base = get_peft_model(base, lora)
+    if SCHED == "fluorcode":  # FluorCode's schedule: rank 16, alpha 32, last 6 layers, attention q/k/v/out only
+        nl = base.config.num_hidden_layers
+        last6 = list(range(nl - 6, nl))
+        lora = LoraConfig(r=16, lora_alpha=32, lora_dropout=0.05,
+                          target_modules=["query", "key", "value", "attention.output.dense"],
+                          layers_to_transform=last6, layers_pattern="layer", bias="none")
+        base = get_peft_model(base, lora)
+        adapted = sorted({int(m.group(1)) for n, _ in base.named_modules()
+                          if "lora_A" in n for m in [re.search(r"layer\.(\d+)\.", n)] if m})
+        assert adapted == last6, f"LoRA adapters on layers {adapted}, expected last 6 {last6}"
+        if not _LORA_LOGGED:
+            print(f"[lora] fluorcode schedule r16/a32 layers={adapted} targets=q,k,v,attn-out", flush=True)
+            _LORA_LOGGED = True
+    else:
+        lora = LoraConfig(r=32, lora_alpha=64, lora_dropout=0.05,
+                          target_modules=["query", "key", "value", "dense"], bias="none")
+        base = get_peft_model(base, lora)
     net = Net(base).to(DEV)  # params stay fp32; bf16 only around the encoder
     head_params = list(net.proj.parameters()) + list(net.head.parameters()) + [net.q]
     if HEAD != "generic": head_params.append(net.chrom_bias)
     opt = torch.optim.AdamW([
-        {"params": [p for n, p in net.named_parameters() if "enc" in n and p.requires_grad], "lr": 2e-4},
+        {"params": [p for n, p in net.named_parameters() if "enc" in n and p.requires_grad], "lr": ENC_LR},
         {"params": head_params, "lr": 1e-3},
     ], weight_decay=0.01)
     bs = 16 if "3B" not in MODEL else 4
@@ -131,11 +153,29 @@ def spearman(a, b):  # rank-Pearson; brightness is continuous so ties are neglig
     ra, rb = np.argsort(np.argsort(a)), np.argsort(np.argsort(b))
     return float(np.corrcoef(ra, rb)[0, 1])
 
-res = {"model": MODEL, "head": HEAD, "results": {}}
+OUTF = f"ft_{tag}.json"
+commit = os.environ.get("FT_COMMIT", "")  # notebook can pass it when CWD is a Drive dir, not the repo
+if not commit:
+    try:
+        commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
+    except Exception:
+        commit = ""
+env = {"gpu": (torch.cuda.get_device_name(0) if torch.cuda.is_available() else "cpu"),
+       "torch": torch.__version__, "transformers": transformers.__version__,
+       "peft": peft.__version__, "commit": commit, "bf16": bool(torch.cuda.is_available())}
+if os.path.exists(OUTF):  # resume: a disconnect-wiped Colab re-mounts prior results and continues
+    res = json.load(open(OUTF)); res.setdefault("results", {})
+    res["results"] = {sp: {int(k): v for k, v in d.items()} for sp, d in res["results"].items()}  # JSON made seed keys str
+    print("[resume] " + ", ".join(f"{s}:{sorted(d)}" for s, d in res["results"].items()), flush=True)
+else:
+    res = {"model": MODEL, "head": HEAD, "schedule": SCHED, "results": {}}
+res.setdefault("env_runs", []).append(env)  # one entry per (re)start, so mixed hardware is visible
 t0 = time.time()
 for sp in SPLITS:
-    res["results"][sp] = {}
+    res["results"].setdefault(sp, {})
     for seed in SEEDS:
+        if seed in res["results"][sp]:
+            print(f"[skip] {sp} seed{seed} already in {OUTF}", flush=True); continue
         tr, te = rand_split(seed) if sp == "random" else (np.array(SPL[sp]["train"]), np.array(SPL[sp]["test"]))
         assert len(set(tr) & set(te)) == 0
         const = np.full(len(te), y[tr].mean())
