@@ -29,6 +29,7 @@ MAXLEN, EPOCHS = int(os.environ.get("FT_MAXLEN","400")), int(os.environ.get("FT_
 SMOKE = os.environ.get("FT_SMOKE") == "1"  # skip result upload during local smoke test
 SCHED = os.environ.get("FT_LORA_SCHEDULE", "full")  # full = all layers r32/a64; fluorcode = last-6 r16/a32 (attn only)
 ENC_LR = float(os.environ.get("FT_ENC_LR", "2e-4"))  # LoRA learning rate (FluorCode schedule uses 5e-4)
+CKPT = os.environ.get("FT_CKPT", "0") == "1"  # recompute activations so the paper's batch size fits a smaller GPU
 DEV = "cuda" if torch.cuda.is_available() else "cpu"
 DS = "9mark9/fp-ood-ft-data"
 _LORA_LOGGED = False
@@ -123,6 +124,12 @@ def train_eval(tr, te, seed):
         lora = LoraConfig(r=32, lora_alpha=64, lora_dropout=0.05,
                           target_modules=["query", "key", "value", "dense"], bias="none")
         base = get_peft_model(base, lora)
+    if CKPT:
+        # Activation checkpointing: recompute the encoder's activations in the backward pass instead of
+        # storing them. The batch size, optimizer and numerics are unchanged (RNG state is preserved), so
+        # these runs stay comparable to the A100 rows -- it only trades ~30% more compute for less memory.
+        base.enable_input_require_grads()  # LoRA freezes the embeddings; checkpointing needs grad-carrying inputs
+        base.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
     net = Net(base).to(DEV)  # params stay fp32; bf16 only around the encoder
     head_params = list(net.proj.parameters()) + list(net.head.parameters()) + [net.q]
     if HEAD != "generic": head_params.append(net.chrom_bias)
@@ -169,7 +176,8 @@ if not commit:
 env = {"gpu": (torch.cuda.get_device_name(0) if torch.cuda.is_available() else "cpu"),
        "torch": torch.__version__, "transformers": transformers.__version__,
        "peft": peft.__version__, "commit": commit,
-       "bf16": bool(torch.cuda.is_available() and torch.cuda.is_bf16_supported())}
+       "bf16": bool(torch.cuda.is_available() and torch.cuda.is_bf16_supported()),
+       "grad_checkpointing": CKPT}
 def save(r):  # atomic: a disconnect mid-write leaves the old file intact, so resume never loads a truncated JSON
     json.dump(r, open(OUTF + ".tmp", "w")); os.replace(OUTF + ".tmp", OUTF)
 if os.path.exists(OUTF):  # resume: a disconnect-wiped Colab re-mounts prior results and continues
