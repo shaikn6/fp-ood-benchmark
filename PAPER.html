@@ -1613,13 +1613,23 @@ three-seed signal: the per-seed rank deltas themselves change sign
 across the three seeds (the identity &lt;50% Spearman delta is +0.40,
 −0.26, +0.32), so none is a reproducible effect. A wrong-position
 control — the same bias magnitude at a deterministically non-chromophore
-residue — would test whether even the family movement is
-chromophore-specific; it was cut short by compute limits and is left for
-future work, but it does not bear on the conclusion, which rests on the
-<em>absence</em> of any floor-clearing gain. Taken with §6.7, the
-finding is that <strong>neither model scale (to 3B) nor a
-FluorCode-style chromophore-aware head recovers out-of-distribution
-brightness prediction in our setup.</strong></p>
+residue — tests whether even the family movement is
+chromophore-specific. We ran it, at three seeds, but only on identity
+&lt;30% before compute ran out: it gives R² = −18.38 (per-seed −17.29,
+−16.51, −21.34) against the chromophore head’s −15.23 and the generic
+head’s −14.81 on that split, all three far below the −7.81 floor.
+Misplacing the bias therefore does not help and may hurt slightly, which
+is consistent with the bias being inert rather than useful, but the
+comparison is weak evidence on its own terms: identity &lt;30% is
+precisely the split where the chromophore is locatable on only a quarter
+of test proteins, so the correctly placed bias is itself mostly inactive
+there. The control that matters — the same contrast on the family split,
+where §6.10’s only positive nudge appears — remains unrun, so the
+attribution of that nudge stays open. None of this bears on the
+conclusion, which rests on the <em>absence</em> of any floor-clearing
+gain. Taken with §6.7, the finding is that <strong>neither model scale
+(to 3B) nor a FluorCode-style chromophore-aware head recovers
+out-of-distribution brightness prediction in our setup.</strong></p>
 <p><strong>Table 9. Generic versus chromophore-aware pooling head (ESM-2
 650M LoRA, 3 seeds): R² / MAE against the naive floor, ensemble Spearman
 ρ, and top-10 retrieval. Asterisk marks hypergeometric p &lt;
@@ -2230,10 +2240,14 @@ the public API does not currently expose.</li>
 chromophore-aware bias (§6.10) — and neither recovers
 out-of-distribution skill. What remains untested is structure-aware
 pooling (feeding predicted 3D structure or a structure-token backbone),
-a faithful replication of FluorCode’s exact LoRA schedule and
-preprocessing, a wrong-position control to attribute the small
-family-split nudge in §6.10, and other backbones (we fine-tune ESM-2
-only); extending these was constrained by compute budget.</li>
+a faithful replication of FluorCode’s full schedule and preprocessing
+(we do test its rank and placement, §6.12), the wrong-position control
+on the <em>family</em> split specifically — we ran it only on identity
+&lt;30%, where the correctly placed bias is itself largely inactive, so
+the small family-split nudge in §6.10 remains unattributed — and other
+backbones for fine-tuning (we fine-tune ESM-2 only, though we compare a
+second frozen family in §6.3); extending these was constrained by
+compute budget.</li>
 <li><strong>Aligner.</strong> Our identity matrix comes from a custom
 semi-global aligner rather than MMseqs2/CD-HIT; Appendix C documents its
 validation, but reproductions with standard tools are welcome and the
