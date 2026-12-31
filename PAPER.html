@@ -366,9 +366,10 @@ split, two sequence-identity holdouts (&lt;50% and &lt;30% test-to-train
 identity), and a family-cluster holdout — and pair every model with a
 naive mean-predictor baseline as an honesty floor. We evaluate six model
 families (Ridge, RandomForest, k-NN, gradient boosting, an MLP, and the
-mean baseline) across three representations: amino-acid composition and
+mean baseline) across four representations: amino-acid composition,
 mean-pooled embeddings from the ESM-2 protein language model at 150M and
-650M parameters.</p>
+650M parameters, and mean-pooled ProtT5-XL embeddings as a second,
+architecturally distinct model family.</p>
 <p>On a random split every representation predicts brightness well above
 the mean baseline (RandomForest R²≈0.47, MAE 16 vs 24). Under
 <em>every</em> distribution shift this skill largely disappears:
@@ -385,8 +386,13 @@ holdout, MAE 47.7, 95% CI [44.1, 50.9], against the naive 26.6 [24.6,
 shift-appropriate constant, with R² still negative. <strong>Frozen ESM-2
 embeddings confer no out-of-distribution robustness over 21 amino-acid
 fractions</strong> (both marginal-or-negative under every shift, with no
-consistent edge to ESM-2), and <strong>fine-tuning ESM-2 end-to-end via
-LoRA at 650M and 3B parameters does not close the identity-shift gap
+consistent edge to ESM-2) — nor does a <strong>second model
+family</strong>: frozen ProtT5-XL, a different architecture pretrained
+on a different corpus with a different objective, matches ESM-2 in
+distribution (R² +0.31 against +0.36) and then collapses by the same
+margins on every shift, so the result is a property of the task rather
+than of ESM-2 (§6.3) — and <strong>fine-tuning ESM-2 end-to-end via LoRA
+at 650M and 3B parameters does not close the identity-shift gap
 either</strong> — both scales clear the naive floor only on the color
 split, and no shift yields out-of-distribution ranking skill that is
 consistent across metrics — a weak global rank correlation under color
@@ -496,30 +502,34 @@ model families across three representations, with a naive mean-predictor
 as an explicit honesty floor and bootstrap 95% confidence intervals on
 the headline metric, so that “beats the baseline” is a statistically
 grounded statement rather than a point estimate.</p></li>
-<li><p><strong>The finding that neither frozen nor fine-tuned ESM-2 — up
-to 3B parameters — confers out-of-distribution robustness.</strong>
-Frozen, mean-pooled ESM-2 embeddings (150M and 650M) markedly improve
-in-distribution accuracy but collapse to marginal-or-negative OOD R²
-under every shift, no better than 21 amino-acid fractions; and LoRA
-fine-tuning ESM-2 at 650M and 3B parameters (3 seeds each) does not
-close the identity- or family-shift gap. Because 650M matches, and 3B
-exceeds, the scale at which concurrent work (FluorCode) reports
-robustness from a LoRA fine-tune with a chromophore-aware head, our
-result rules out model scale as the missing ingredient; and adding that
-chromophore-aware head to our fine-tune (§6.10) does not rescue
-generalization either. Moreover FluorCode’s robust figures are Pearson
-correlations under identity-clustered cross-validation (from both
-gradient boosting on its LoRA embeddings and its chromophore-head
-model); that convention is discriminative — a frozen model and
-FluorCode’s own baseline both collapse under it — so the remaining
-candidates are its full fine-tuning pipeline and a soft leak it bounds
-only for wavelength error (§6.3, §6.7, §6.10, §6.11). We further
-transplant FluorCode’s own rank-16, last-six-layer LoRA placement and
-find it no closer to crossing the identity or family boundary (§6.12),
-and we extend the scale sweep downward to 150M, where in-distribution
-skill is intact and every shift still collapses — so the gap holds
-across a twentyfold range of capacity and is not an artifact of too many
-or too few parameters (§6.13).</p></li>
+<li><p><strong>The finding that neither frozen nor fine-tuned protein
+language models — across two model families and up to 3B parameters —
+confer out-of-distribution robustness.</strong> Frozen, mean-pooled
+ESM-2 embeddings (150M and 650M) markedly improve in-distribution
+accuracy but collapse to marginal-or-negative OOD R² under every shift,
+no better than 21 amino-acid fractions, and frozen ProtT5-XL — a
+different architecture, corpus and pretraining objective — reproduces
+that collapse at matched in-distribution skill (§6.3), so the finding is
+not an artifact of one model lineage; and LoRA fine-tuning ESM-2 at 650M
+and 3B parameters (3 seeds each) does not close the identity- or
+family-shift gap. Because 650M matches, and 3B exceeds, the scale at
+which concurrent work (FluorCode) reports robustness from a LoRA
+fine-tune with a chromophore-aware head, our result rules out model
+scale as the missing ingredient; and adding that chromophore-aware head
+to our fine-tune (§6.10) does not rescue generalization either. Moreover
+FluorCode’s robust figures are Pearson correlations under
+identity-clustered cross-validation (from both gradient boosting on its
+LoRA embeddings and its chromophore-head model); that convention is
+discriminative — a frozen model and FluorCode’s own baseline both
+collapse under it — so the remaining candidates are its full fine-tuning
+pipeline and a soft leak it bounds only for wavelength error (§6.3,
+§6.7, §6.10, §6.11). We further transplant FluorCode’s own rank-16,
+last-six-layer LoRA placement and find it no closer to crossing the
+identity or family boundary (§6.12), and we extend the scale sweep
+downward to 150M, where in-distribution skill is intact and every shift
+still collapses — so the gap holds across a twentyfold range of capacity
+and is not an artifact of too many or too few parameters
+(§6.13).</p></li>
 <li><p><strong>A calibration result, and a usable mitigation.</strong>
 Model error grows monotonically with distance to the nearest training
 protein (Spearman ρ=0.46, p&lt;0.001), showing that a simple distance
@@ -1053,6 +1063,70 @@ splits it sits at the naive floor just like composition. The improvement
 ESM-2 provides is confined to the in-distribution regime (§6.1), exactly
 where it is least needed. Scaling from 150M to 650M parameters does not
 change this.</p>
+<p><strong>A second model family behaves the same way.</strong> ESM-2 is
+one lineage of protein language model, so a finding resting on it alone
+could reflect that lineage rather than the task. We therefore repeated
+the frozen comparison with <strong>ProtT5-XL</strong>
+(<code>prot_t5_xl_half_uniref50-enc</code>), an encoder–decoder model
+trained on UniRef50 with a span-denoising objective — a different
+architecture, corpus and pretraining task from ESM-2’s masked-residue
+objective on UniRef50/90. Mean-pooled ProtT5 embeddings behave almost
+identically (Table 3b). The random-split control first, as a gate on the
+representation itself: ProtT5 reaches R² = +0.308 against ESM-2 650M’s
++0.359 under the same heads, so it encodes the task to a comparable
+degree and its shifted rows are readable. Under shift it collapses in
+the same pattern — below the naive floor on color (best R² −0.964
+against a −0.871 floor), at the floor on family and identity &lt;50%,
+and far below it on identity &lt;30% (−11.21 against −7.81). Neither
+model family retains usable skill, and their failures are not merely
+similar in sign but close in magnitude. The out-of-distribution result
+is therefore a property of the task and the data, not of ESM-2.</p>
+<p><strong>Table 3b. Frozen ProtT5-XL against frozen ESM-2 650M, best of
+Ridge, RandomForest and a 5-NN head on each split, R². The random split
+gates the comparison; every shifted split collapses for
+both.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Split</th>
+<th>Naive R² floor</th>
+<th>ProtT5-XL (best)</th>
+<th>ESM-2 650M (best)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>random (control)</td>
+<td>−0.00</td>
+<td><strong>+0.308</strong></td>
+<td><strong>+0.359</strong></td>
+</tr>
+<tr>
+<td>color_ood</td>
+<td>−0.871</td>
+<td>−0.964</td>
+<td>−0.847</td>
+</tr>
+<tr>
+<td>family_cluster</td>
+<td>−0.051</td>
+<td>+0.043</td>
+<td>+0.083</td>
+</tr>
+<tr>
+<td>identity &lt;50%</td>
+<td>−0.008</td>
+<td>+0.046</td>
+<td>−0.035</td>
+</tr>
+<tr>
+<td>identity &lt;30%</td>
+<td>−7.814</td>
+<td>−11.21</td>
+<td>−15.57</td>
+</tr>
+</tbody>
+</table>
 <p>This is where our result meets FluorCode’s [16]. FluorCode reports
 that a <em>fine-tuned</em> ESM-2 (650M, LoRA, chromophore-aware pooling)
 remains robust under 50%-identity clustering. The obvious question is
@@ -1070,7 +1144,10 @@ rather than resolve. For practitioners who reach for a protein language
 model as a drop-in <em>frozen</em> feature extractor, by far the cheaper
 and more common usage, the cautionary implication stands firmly: frozen
 PLM features look excellent on a random split and carry no transferable
-ranking signal out of distribution.</p>
+<em>point-prediction</em> skill out of distribution, and no usable
+ranking signal either except weakly under color extrapolation, where
+retrieval of the top handful does survive (§6.8, §6.14). This holds for
+both model families we tested (Table 3b).</p>
 <h3 id="which-properties-collapse">6.4 Which properties collapse</h3>
 <p>The collapse is a property of the data geometry, not of brightness
 alone. Table 4 reports the composition RandomForest for four targets
@@ -2194,10 +2271,12 @@ retrieval and leave-one-family-out evaluations
 learning-curve analyses (<code>improve_local.py</code>), the
 evaluation-convention replication (<code>fluorcode_protocol.py</code>,
 §6.11), the fine-tune ranking and per-seed statistics that back Tables
-9–10 (<code>ft_analysis.py</code>), cached ESM-2 embeddings (150M/650M),
-and the complete result records (<code>results_full.json</code>, one
-fine-tune result JSON per GPU job, <code>eval_extra.json</code>,
-<code>controls.json</code>).</li>
+9–10 (<code>ft_analysis.py</code>), cached ESM-2 embeddings (150M/650M)
+and ProtT5-XL embeddings with the CPU extractor that produces them
+(<code>embed_prott5.py</code>) and the two-family comparison
+(<code>prott5_eval.py</code>, §6.3), and the complete result records
+(<code>results_full.json</code>, one fine-tune result JSON per GPU job,
+<code>eval_extra.json</code>, <code>controls.json</code>).</li>
 <li><strong>Live demo (Hugging Face):</strong> an interactive page that
 predicts brightness for a pasted sequence and reports a nearest-neighbor
 distance as an out-of-distribution warning, operationalizing §6.5.</li>
