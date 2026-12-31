@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>paper_html_src</title>
+  <title>Out of Color</title>
   <style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -187,6 +187,9 @@
     }  </style>
 </head>
 <body>
+<header id="title-block-header">
+<h1 class="title">Out of Color</h1>
+</header>
 <nav id="TOC" role="doc-toc">
 <ul>
 <li><a
@@ -285,8 +288,21 @@ href="#the-reported-robustness-is-not-an-artifact-of-the-evaluation-convention"
 id="toc-the-reported-robustness-is-not-an-artifact-of-the-evaluation-convention">6.11
 The reported robustness is not an artifact of the evaluation
 convention</a></li>
+<li><a
+href="#fluorcodes-low-rank-schedule-does-not-close-the-gap-either"
+id="toc-fluorcodes-low-rank-schedule-does-not-close-the-gap-either">6.12
+FluorCode’s low-rank schedule does not close the gap either</a></li>
+<li><a
+href="#the-collapse-is-not-a-capacity-artifact-150m-behaves-like-650m-and-3b"
+id="toc-the-collapse-is-not-a-capacity-artifact-150m-behaves-like-650m-and-3b">6.13
+The collapse is not a capacity artifact: 150M behaves like 650M and
+3B</a></li>
+<li><a
+href="#what-if-anything-beats-the-floor-retrieval-and-a-bound-on-the-damage"
+id="toc-what-if-anything-beats-the-floor-retrieval-and-a-bound-on-the-damage">6.14
+What, if anything, beats the floor: retrieval, and a bound on the
+damage</a></li>
 </ul></li>
-<li><a href="#figures" id="toc-figures">Figures</a></li>
 <li><a href="#discussion" id="toc-discussion">7. Discussion</a></li>
 <li><a href="#limitations" id="toc-limitations">8. Limitations</a></li>
 <li><a href="#reproducibility-and-artifacts"
@@ -328,6 +344,7 @@ id="out-of-color-a-cross-family-generalization-benchmark-for-machine-learning-pr
 of Color: A Cross-Family Generalization Benchmark for Machine-Learning
 Prediction of Fluorescent-Protein Properties</h1>
 <p><strong>Nagizaaz Shaik</strong></p>
+<p><em>Belhaven University, Jackson, Mississippi, USA</em></p>
 <p><em>Preprint · December 2026. Code, data, splits, and a live demo:
 https://github.com/shaikn6/fp-ood-benchmark</em></p>
 <hr />
@@ -380,7 +397,16 @@ reports robustness, model scale alone does not explain the gap; and
 <strong>adding that work’s chromophore-position bias to the fine-tune
 does not rescue generalization either</strong> — like the generic head
 it clears the floor only on color, with no detectable effect on any
-shift (§6.10). The concurrent robust result is a Pearson correlation
+shift (§6.10). Neither does that work’s low-rank schedule: transplanting
+its <strong>rank-16, last-six-layer LoRA placement</strong> clears the
+floor only on color as well, and its one apparently improved cell is the
+model converging onto the training-mean baseline (MAE 26.59 against a
+26.57 floor) while ranking anti-correlated (ρ = −0.22), not learning to
+transfer (§6.12). The collapse is not a capacity artifact in either
+direction: at <strong>150M</strong> the model still learns in
+distribution (R² = 0.40, ρ = +0.61) and still fails on every shift, so
+the gap spans a <strong>twentyfold range of capacity</strong> from 150M
+to 3B (§6.13). The concurrent robust result is a Pearson correlation
 under identity-clustered cross-validation; that convention is
 discriminative — a frozen model and the concurrent work’s own baseline
 both collapse under it (frozen r 0.69→0.27), while only its fine-tuned
@@ -390,7 +416,18 @@ concurrent work’s full pipeline and acknowledged leak is untested
 (§6.11). The one partial exception is retrieval: on the color split the
 handful of predicted-brightest proteins is genuinely enriched
 (hypergeometric p≈0.0004 at the top 10) even though point prediction
-fails. Finally, model error grows with distance from the training data
+fails, and an independent permutation test on nearest-neighbor retrieval
+confirms it (p=0.013) while finding no such signal under identity or
+family shift. Two further results sharpen the accounting. Against a
+<strong>median-predictor floor</strong> — harder than the mean wherever
+the test distribution is displaced (MAE 18.5 against 26.6 on identity
+&lt;30%) — the collapse is starker than a mean floor reports, making
+every “below the floor” statement here conservative. And while nothing
+we tested recovers out-of-distribution skill, <strong>distance-aware
+shrinkage bounds the damage</strong>, moving Ridge’s identity &lt;30% R²
+from −37.2 onto the floor at −7.8: it cannot make a model useful under
+shift, but it makes deploying one no worse than declining to predict
+(§6.14). Finally, model error grows with distance from the training data
 (Spearman ρ=0.46, p&lt;0.001), a usable extrapolation flag. We release
 the dataset, splits, aligner, embedding and fine-tuning pipelines,
 baselines, and a leaderboard so that FP property-prediction and design
@@ -476,12 +513,34 @@ gradient boosting on its LoRA embeddings and its chromophore-head
 model); that convention is discriminative — a frozen model and
 FluorCode’s own baseline both collapse under it — so the remaining
 candidates are its full fine-tuning pipeline and a soft leak it bounds
-only for wavelength error (§6.3, §6.7, §6.10, §6.11).</p></li>
-<li><p><strong>A calibration result.</strong> Model error grows
-monotonically with distance to the nearest training protein (Spearman
-ρ=0.46, p&lt;0.001), showing that a simple distance signal can flag when
-a model is extrapolating — a practical safeguard for design
+only for wavelength error (§6.3, §6.7, §6.10, §6.11). We further
+transplant FluorCode’s own rank-16, last-six-layer LoRA placement and
+find it no closer to crossing the identity or family boundary (§6.12),
+and we extend the scale sweep downward to 150M, where in-distribution
+skill is intact and every shift still collapses — so the gap holds
+across a twentyfold range of capacity and is not an artifact of too many
+or too few parameters (§6.13).</p></li>
+<li><p><strong>A calibration result, and a usable mitigation.</strong>
+Model error grows monotonically with distance to the nearest training
+protein (Spearman ρ=0.46, p&lt;0.001), showing that a simple distance
+signal can flag when a model is extrapolating. We then put that signal
+to work: shrinking predictions toward the training mean in proportion to
+that distance recovers no out-of-distribution skill but bounds the loss
+at the naive floor, moving Ridge’s identity &lt;30% R² from −37.2 to
+−7.8 (§6.14). It is the one intervention we found that reliably helps,
+and what it buys is the guarantee that a deployed model is no worse than
+declining to predict — a practical safeguard for design
 campaigns.</p></li>
+<li><p><strong>A harder honesty floor, and the limits of
+retrieval.</strong> We show the conventional mean-predictor floor
+understates the collapse on displaced splits, and adopt a median floor
+alongside it (MAE 18.5 against 26.6 on identity &lt;30%), under which
+every negative result here is conservative. Against both floors,
+nearest-neighbor retrieval over frozen embeddings beats the baseline
+under color extrapolation and only there (permutation p=0.013; no signal
+under identity or family shift), with retrieved neighbors sharing ~1%
+sequence identity — so the surviving signal is representational rather
+than residual similarity (§6.14).</p></li>
 <li><p><strong>A reproducible artifact ecosystem.</strong> Public
 dataset and notebook on Kaggle, code and data on GitHub, and a live demo
 on Hugging Face, so the benchmark can be used, not just read.</p></li>
@@ -778,9 +837,17 @@ models (Ridge, k-NN, MLP). We additionally train a
 <strong>DummyRegressor</strong> that always predicts the training-set
 mean. This mean-predictor is the <strong>honesty floor</strong>: a model
 that cannot beat it on a given split has learned nothing transferable
-for that split, regardless of its R². We report R² and mean absolute
-error (MAE), and for the headline cells a bootstrap 95% confidence
-interval on MAE (1000 resamples of the test set, seed 0).</p>
+for that split, regardless of its R². Because brightness is strongly
+right-skewed and several splits shift its central value as well as its
+spread, we also report a <strong>median-predictor floor</strong>, which
+is the harder of the two in absolute error wherever the test
+distribution is displaced — most sharply on identity &lt;30%, where the
+training median yields MAE 18.52 against the mean’s 26.57 (§6.14). A
+method that beats only the mean floor on a shifted split has beaten the
+weaker baseline, so we require the harder of the two before calling any
+out-of-distribution result useful. We report R² and mean absolute error
+(MAE), and for the headline cells a bootstrap 95% confidence interval on
+MAE (1000 resamples of the test set, seed 0).</p>
 <hr />
 <h2 id="experimental-setup">5. Experimental setup</h2>
 <p>All experiments run locally; every reported number comes from an
@@ -1586,15 +1653,16 @@ only FluorCode’s fine-tuned LoRA retains it. We therefore rule out three
 candidates for the gap — model scale, the chromophore bias in our
 pipeline, and the evaluation convention alone — none of which reproduces
 FluorCode’s robustness or explains its loss in our hands. What remains
-is untested: their full recipe (rank-16 last-six-layer LoRA, multi-task
-Huber targets, gradient-boosting or MLP fusion), the differently
-constructed clustering, their dataset and preprocessing — their
-alignment baseline already reaches <em>r</em> = 0.78 in distribution,
-above our fine-tune’s 0.72, so the data or targets differ before any
-shift — and an acknowledged soft leak (reuse of random-fold-0 LoRA
-embeddings at evaluation) whose effect FluorCode bounds to 1–2 nm for
-wavelength error and leaves unquantified for the brightness correlation.
-We also did not run our own fine-tune under their clustered
+is untested: the rest of their recipe (multi-task Huber targets,
+gradient-boosting or MLP fusion) — their rank-16 last-six-layer LoRA
+placement we do test, and it does not close the gap either (§6.12) — the
+differently constructed clustering, their dataset and preprocessing —
+their alignment baseline already reaches <em>r</em> = 0.78 in
+distribution, above our fine-tune’s 0.72, so the data or targets differ
+before any shift — and an acknowledged soft leak (reuse of random-fold-0
+LoRA embeddings at evaluation) whose effect FluorCode bounds to 1–2 nm
+for wavelength error and leaves unquantified for the brightness
+correlation. We also did not run our own fine-tune under their clustered
 cross-validation, only our &lt;50% holdout.</p>
 <p><strong>Table 10. Brightness Pearson r, in distribution versus
 identity-clustered out-of-distribution.</strong> FluorCode’s rows are
@@ -1645,30 +1713,309 @@ identical protocol across rows.</p>
 </tr>
 </tbody>
 </table>
-<hr />
-<h2 id="figures">Figures</h2>
-<figure>
-<img src="figures/fig1_mae_by_split.png"
-alt="Figure 1. Brightness MAE by split (lower is better). Tree ensembles on composition and on frozen ESM-2 embeddings beat the naive mean baseline on the random split, but match or fall below it under every distribution shift." />
-<figcaption aria-hidden="true">Figure 1. Brightness MAE by split (lower
-is better). Tree ensembles on composition and on frozen ESM-2 embeddings
-beat the naive mean baseline on the random split, but match or fall
-below it under every distribution shift.</figcaption>
-</figure>
-<figure>
-<img src="figures/fig2_r2_random_vs_ood.png"
-alt="Figure 2. RandomForest R2 by split. Positive (skillful) on random; negative (worse than the mean) under every shift." />
-<figcaption aria-hidden="true">Figure 2. RandomForest R2 by split.
-Positive (skillful) on random; negative (worse than the mean) under
-every shift.</figcaption>
-</figure>
-<figure>
-<img src="figures/fig3_brightness_by_color.png"
-alt="Figure 3. Brightness by color class. Red proteins occupy a lower-brightness regime than green, which is why color extrapolation fails." />
-<figcaption aria-hidden="true">Figure 3. Brightness by color class. Red
-proteins occupy a lower-brightness regime than green, which is why color
-extrapolation fails.</figcaption>
-</figure>
+<h3 id="fluorcodes-low-rank-schedule-does-not-close-the-gap-either">6.12
+FluorCode’s low-rank schedule does not close the gap either</h3>
+<p>Section 6.11 left FluorCode’s exact low-rank schedule among the
+untested candidates. We tested its rank and placement directly.
+FluorCode adapts <strong>rank 16, α = 32, on the last six of ESM-2
+650M’s 33 layers</strong> (layers 27–32, four attention adapters each:
+query, key, value, and attention output), where our §6.7 fine-tune used
+rank 32 across all layers. We transplanted their rank and placement into
+our pipeline and left everything else at our frozen settings — 30
+epochs, dropout 0.05, three seeds, the same splits and floors. This is
+therefore <strong>their rank and placement at our budget</strong>, not
+their schedule: they train for 100 epochs with a five-epoch warm-up and
+no adapter dropout, and we did not adopt those.</p>
+<p>The narrower, shallower adapter does not recover transfer (Table 11).
+In distribution it matches our rank-32 run (R² = 0.455 against 0.467,
+Spearman +0.646), confirming the configuration trains properly. Out of
+distribution it clears its naive-R² floor only on color, as every
+configuration we have tested does, and sits at or below the floor on all
+three identity and family splits.</p>
+<p>One cell invites over-reading and should not be read that way. On
+identity &lt;30% the rank-16 configuration scores R² = −8.98 against our
+rank-32 run’s −14.81, which looks like a substantial recovery. It is not
+a gain in predictive skill: its MAE is <strong>26.59 against a naive
+floor of 26.57</strong>, meaning the model has converged onto the
+training-mean baseline rather than improved upon it, and its Spearman
+falls to <strong>−0.220</strong>, so the ordering it produces is
+anti-correlated with truth. The R² improved because the model stopped
+extrapolating confidently in the wrong direction, not because it started
+ranking correctly — the §6.7 failure mode (predicting ≈44 for a family
+whose true mean is ≈10) is simply less extreme. Two further
+considerations bound the comparison: these runs were executed in a
+different compute environment from the committed tables, which a matched
+re-run of one published cell places at ≈0.08 in R² on the color split
+(§9), and identity &lt;30% has a per-seed spread running from −10.7 to
+−18.7, so a shift of this size sits inside the split’s own noise. We
+therefore report the rank-16 placement as <strong>no closer to crossing
+the identity or family boundary</strong> than rank 32, which removes the
+low-rank schedule from the list of candidate explanations in §6.11 and
+leaves the remaining differences — multi-task targets, dataset and
+preprocessing, clustering construction, fusion head, and the
+acknowledged leak — as the open ones.</p>
+<p><strong>Table 11. FluorCode’s LoRA rank and placement (rank 16, α =
+32, layers 27–32) against our rank-32 all-layer configuration on ESM-2
+650M, three seeds, R² / MAE. Both clear the floor only on color. Run in
+a different compute environment from Table 6; see §9.</strong></p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Split</th>
+<th>rank 16, last 6 layers</th>
+<th>rank 32, all layers</th>
+<th>Naive floor (R² / MAE)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>random (control)</td>
+<td>+0.455 / 14.9</td>
+<td>+0.467 / 15.2</td>
+<td>−0.00 / 23.3</td>
+</tr>
+<tr>
+<td>color_ood</td>
+<td>−0.301 / 18.6</td>
+<td>−0.132 / 17.2</td>
+<td>−0.87 / 26.1</td>
+</tr>
+<tr>
+<td>identity &lt;50%</td>
+<td>−0.117 / 40.0</td>
+<td>−0.151 / 41.0</td>
+<td>−0.01 / 34.8</td>
+</tr>
+<tr>
+<td>identity &lt;30%</td>
+<td>−8.98 / 26.6</td>
+<td>−14.81 / 35.1</td>
+<td>−7.81 / 26.6</td>
+</tr>
+<tr>
+<td>family</td>
+<td>−0.069 / 26.2</td>
+<td>−0.285 / 28.6</td>
+<td>−0.05 / 25.5</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="the-collapse-is-not-a-capacity-artifact-150m-behaves-like-650m-and-3b">6.13
+The collapse is not a capacity artifact: 150M behaves like 650M and
+3B</h3>
+<p>Section 6.7 ruled out scale upward, comparing 650M against 3B. The
+symmetric question is whether the collapse is instead an artifact of
+<em>over</em>-capacity — a large model memorizing families it has seen.
+We therefore ran the full fine-tuning recipe at <strong>ESM-2
+150M</strong> (<code>esm2_t30_150M_UR50D</code>), all five splits, three
+seeds, otherwise identical settings.</p>
+<p>It behaves like the larger models (Table 12). In distribution it
+learns the task cleanly — R² = +0.397 with Spearman +0.606, and an MAE
+of 15.6 against a naive 23.3 — so the recipe is sound at this scale.
+Under shift it collapses in the same pattern: below its naive-R² floor
+on both identity splits, at the floor on family, and above the floor
+only on color. Two details sharpen the reading. First, on identity
+&lt;50% the model’s MAE (42.9) is <em>worse</em> than simply predicting
+the training mean (34.8) while its Spearman is <strong>−0.277</strong>,
+so it is both less accurate than the floor and actively mis-ordering; a
+mild-looking R² of −0.247 conceals this. Second, identity &lt;30%
+reproduces the catastrophic cell at −14.19 against a −7.81 floor, within
+the seed spread of the 650M result.</p>
+<p>Taken with §6.7, the failure therefore spans <strong>150M to 3B, a
+twentyfold range of capacity</strong>, with in-distribution competence
+intact at every point. The generalization gap on this task is not a
+question of having too few or too many parameters.</p>
+<p><strong>Table 12. ESM-2 150M fine-tuned on all five splits, three
+seeds, against the per-split naive floor. In-distribution skill is
+intact; every shift collapses. Run in the same environment as Table 11;
+see §9.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Split</th>
+<th>R²</th>
+<th>Naive R² floor</th>
+<th>MAE</th>
+<th>Naive MAE</th>
+<th>Spearman ρ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>random (control)</td>
+<td><strong>+0.397</strong></td>
+<td>−0.00</td>
+<td>15.6</td>
+<td>23.3</td>
+<td>+0.606</td>
+</tr>
+<tr>
+<td>color_ood</td>
+<td>−0.380</td>
+<td>−0.87</td>
+<td>19.2</td>
+<td>26.1</td>
+<td>+0.151</td>
+</tr>
+<tr>
+<td>family</td>
+<td>−0.078</td>
+<td>−0.05</td>
+<td>25.6</td>
+<td>25.5</td>
+<td>+0.135</td>
+</tr>
+<tr>
+<td>identity &lt;50%</td>
+<td>−0.247</td>
+<td>−0.01</td>
+<td>42.9</td>
+<td>34.8</td>
+<td>−0.277</td>
+</tr>
+<tr>
+<td>identity &lt;30%</td>
+<td>−14.19</td>
+<td>−7.81</td>
+<td>34.1</td>
+<td>26.6</td>
+<td>−0.054</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="what-if-anything-beats-the-floor-retrieval-and-a-bound-on-the-damage">6.14
+What, if anything, beats the floor: retrieval, and a bound on the
+damage</h3>
+<p>Sections 6.7 through 6.13 establish that no adaptation regime we
+tested — frozen features, LoRA at four scales, a chromophore-aware head,
+or FluorCode’s rank and placement — crosses the identity or family
+boundary. This section asks the complementary question a practitioner
+actually faces: given that regression fails, is there any predictor over
+the same frozen representation that beats the floor, and can the failure
+at least be made harmless? We compare, on frozen 650M embeddings and the
+identical splits, Ridge, a RandomForest, cosine nearest-neighbor
+retrieval at k = 1, 5, 10 and 25, and distance-aware shrinkage, against
+<strong>both</strong> floors of §4.5. For the retrieval result we add a
+label-permutation null: the neighbor selection is held fixed and only
+the training labels attached to it are shuffled (2000 draws), which
+isolates “the retrieved neighbor carries brightness information” from
+“this test set is easy to hit”.</p>
+<p>Three findings, in descending order of confidence (Table 13).</p>
+<p><strong>The mean floor understates the collapse.</strong> On the
+displaced splits the median predictor is far harder than the mean: MAE
+18.52 against 26.57 on identity &lt;30%, and 21.29 against 26.15 on
+color. Every “worse than the naive floor” statement elsewhere in this
+paper is therefore conservative. Measured against the median, the 650M
+fine-tune’s identity &lt;30% error (MAE 34.09, §6.7) is not marginally
+below a baseline but <strong>1.8 times</strong> the error of predicting
+a single constant.</p>
+<p><strong>Retrieval beats both floors under color shift, and only
+there.</strong> Nearest-neighbor retrieval reaches MAE 20.64 on color
+against floors of 26.15 and 21.29, with permutation <em>p</em> = 0.013 —
+a genuine signal, and an independent confirmation of the top-10
+retrieval effect in §6.8 using a different estimator and null. On the
+identity splits its raw advantage is larger (10.15 against a 18.52
+median floor on identity &lt;30%) but <strong>not significant</strong>
+at these test sizes (<em>p</em> = 0.226 at n = 56; <em>p</em> = 0.114 at
+n = 107), and on family it carries no signal at all (<em>p</em> =
+0.597). We therefore claim retrieval skill under color extrapolation and
+claim none under identity or family shift, despite the suggestive point
+estimates. We note one diagnostic against a leakage explanation: on
+identity &lt;30% the retrieved neighbors share a <strong>mean 1.1% and
+maximum 6.7% sequence identity</strong> with their queries, so whatever
+signal exists is carried by embedding-space proximity rather than
+residual sequence similarity.</p>
+<p><strong>The failure can be bounded even where it cannot be
+fixed.</strong> Shrinking each prediction toward the training mean in
+proportion to the query’s distance from the training set — calibrated
+only on the training set’s own leave-one-out nearest-neighbor
+similarity, using no test statistic — recovers no signal whatsoever, but
+converts catastrophic extrapolation into graceful degradation: Ridge’s
+identity &lt;30% R² moves from <strong>−37.16 to −7.81</strong> and its
+identity &lt;50% R² from <strong>−2.47 to −0.008</strong>, in both cases
+landing exactly on the floor rather than far beneath it. This is the
+practical recommendation the benchmark supports. It does not make a
+model useful out of distribution; it guarantees that deploying one is no
+worse than declining to predict, which is the failure mode §6.7
+documents and the one that would mislead a design campaign.</p>
+<p><strong>Table 13. Frozen 650M embeddings: mean absolute error against
+both floors, with a label-permutation p-value for nearest-neighbor
+retrieval. Bold marks the one cell that beats the harder floor at p &lt;
+0.05.</strong></p>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th>Split</th>
+<th>naive mean</th>
+<th>naive median</th>
+<th>Ridge</th>
+<th>RandomForest</th>
+<th>kNN-1</th>
+<th>kNN-1 <em>p</em></th>
+<th>Ridge + shrinkage (R²)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>color_ood</td>
+<td>26.15</td>
+<td>21.29</td>
+<td>24.65</td>
+<td>25.88</td>
+<td><strong>20.64</strong></td>
+<td><strong>0.013</strong></td>
+<td>−0.807 (from −0.958)</td>
+</tr>
+<tr>
+<td>identity &lt;50%</td>
+<td>34.78</td>
+<td>32.95</td>
+<td>73.78</td>
+<td>48.22</td>
+<td>28.34</td>
+<td>0.114</td>
+<td>−0.008 (from −2.467)</td>
+</tr>
+<tr>
+<td>identity &lt;30%</td>
+<td>26.57</td>
+<td>18.52</td>
+<td>50.23</td>
+<td>75.17</td>
+<td>10.15</td>
+<td>0.226</td>
+<td>−7.814 (from −37.160)</td>
+</tr>
+<tr>
+<td>family</td>
+<td>25.53</td>
+<td>25.67</td>
+<td>24.73</td>
+<td>24.79</td>
+<td>33.63</td>
+<td>0.597</td>
+<td>−0.060 (from −0.051)</td>
+</tr>
+</tbody>
+</table>
 <hr />
 <h2 id="discussion">7. Discussion</h2>
 <p><strong>What the benchmark establishes.</strong> Fluorescent-protein
@@ -1728,7 +2075,32 @@ What the benchmark contributes is the apparatus to adjudicate this —
 frozen and fine-tuned numbers at matched scale, multiple shifts, a mean
 floor, and a rank metric — rather than a settled answer. A benchmark
 that reported only one adaptation regime, or only one shift, would hide
-exactly this tension.</p>
+exactly this tension. Two further probes close off the nearest remaining
+explanations: FluorCode’s own rank-16, last-six-layer placement,
+transplanted into our pipeline, is no closer to crossing the boundary
+(§6.12), and the sweep extended down to 150M collapses exactly as 650M
+and 3B do, so neither too little nor too much capacity accounts for the
+gap (§6.13).</p>
+<p><strong>What to do in the meantime.</strong> A benchmark that only
+reports failure leaves a practitioner with nothing to act on, so we
+state what the measurements do support. First, evaluate against a median
+floor, not only a mean one: on displaced splits the median is the harder
+baseline, and a method that clears only the mean has cleared the weaker
+test (§6.14). Second, expect ranking, not values, to be the surviving
+signal, and only under color extrapolation — two independent estimators
+with different nulls agree there (§6.8, §6.14) and both find nothing
+under identity or family shift, so a campaign screening a new family
+should not expect even a usable ordering. Third, and most actionable:
+couple every deployed predictor to the distance signal of §6.5 and
+shrink toward the training mean as distance grows. This recovers no
+skill, and we make no claim that it does; what it does is remove the
+failure mode that actually causes harm — confident, badly wrong
+extrapolation — bounding the error at the naive floor instead (R² −37.2
+→ −7.8 on identity &lt;30%). The honest summary for a design team is
+that a model trained on known fluorescent proteins should be treated as
+informative about proteins resembling its training set and as an
+abstention elsewhere, and that the distance to the nearest training
+protein is the variable that tells you which regime you are in.</p>
 <p><strong>The dataset-imbalance problem.</strong> Our family split is
 weaker than we would like, and candidly so: single-linkage clustering of
 FPbase at 40% identity yields only 14 clusters, one of which contains
@@ -1831,14 +2203,34 @@ predicts brightness for a pasted sequence and reports a nearest-neighbor
 distance as an out-of-distribution warning, operationalizing §6.5.</li>
 </ul>
 <p>Every number in this paper is reproducible from the released scripts
-and splits; the fine-tuning results (§6.7, §6.10) come from
-<code>make_ft_bundle.py</code>, <code>chromophore_index.py</code>, and
-<code>hf_ft.py</code>, the retrieval, leave-one-family-out, sensitivity,
-and evaluation-convention results (§6.8–6.9, §6.11, §7) from
-<code>eval_extra.py</code>, <code>controls_123.py</code>,
-<code>improve_local.py</code>, and <code>fluorcode_protocol.py</code>;
-and the ranking, per-seed delta, and Table 9–10 statistics (§6.7, §6.10,
-§6.11) from <code>ft_analysis.py</code>.</p>
+and splits; the fine-tuning results (§6.7, §6.10, §6.12, §6.13) come
+from <code>make_ft_bundle.py</code>, <code>chromophore_index.py</code>,
+and <code>hf_ft.py</code> (the <code>FT_LORA_SCHEDULE=fluorcode</code>
+option selects the rank-16 last-six-layer placement of §6.12), the
+retrieval, leave-one-family-out, sensitivity, and evaluation-convention
+results (§6.8–6.9, §6.11, §7) from <code>eval_extra.py</code>,
+<code>controls_123.py</code>, <code>improve_local.py</code>, and
+<code>fluorcode_protocol.py</code>; the floor comparison, retrieval
+permutation test, and shrinkage bound of §6.14 from
+<code>fix_ood.py</code>; and the ranking, per-seed delta, and Table 9–10
+statistics (§6.7, §6.10, §6.11) from <code>ft_analysis.py</code>.</p>
+<p><strong>A note on compute environments.</strong> The results in §6.12
+and §6.13 were produced on different GPU hardware from the earlier
+tables. Rather than assume comparability, we re-ran one
+already-published cell — the chromophore-head color split of §6.10,
+three seeds — as a matched anchor in the new environment. It returned a
+mean R² of −0.252 against the published −0.168, with a per-seed mean
+|ΔR²| of 0.108. That exceeds the 0.05 threshold we require before
+pairing runs seed-for-seed, so the new tables are reported as
+<strong>independent batches</strong> and are not pooled per seed with
+the earlier ones; the discrepancy is well inside the across-seed
+standard deviation (≈0.27) on that split, so the two environments agree
+in distribution while disagreeing per seed. Readers reproducing these
+numbers on other hardware should expect comparable drift and are advised
+to re-run an anchor cell rather than compare point estimates across
+environments. Deterministic cross-environment reproduction of a single
+seed is not something this pipeline provides, and we do not claim
+it.</p>
 <hr />
 <h2 id="broader-impact">10. Broader impact</h2>
 <p>The intended effect of this work is methodological hygiene: to make
